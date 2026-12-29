@@ -1,4 +1,3 @@
-
 <!DOCTYPE html>
 <html lang="en">
 <head>
@@ -369,6 +368,53 @@ section{padding:72px 0;border-top:1px solid var(--line)}
 }
 .tip strong{font-size:13px;display:block}
 .tip p{font-size:12px;color:var(--muted);margin:5px 0 0}
+.job-aid{
+  border:2px solid #9ab6a3;
+  background:#f8fbf8;
+  border-radius:13px;
+  padding:22px;
+  margin:22px 0;
+}
+.job-aid-top{
+  display:flex;
+  justify-content:space-between;
+  align-items:center;
+  gap:12px;
+  flex-wrap:wrap;
+  padding-bottom:14px;
+  border-bottom:1px solid var(--line);
+  margin-bottom:16px;
+}
+.job-aid-badge{
+  display:inline-block;
+  background:var(--green);
+  color:white;
+  padding:4px 10px;
+  border-radius:20px;
+  font-size:10px;
+  font-weight:800;
+  letter-spacing:.08em;
+  text-transform:uppercase;
+}
+.job-aid-grid{
+  display:grid;
+  grid-template-columns:repeat(3,1fr);
+  gap:12px;
+}
+.job-aid-step{
+  background:white;
+  border:1px solid var(--line);
+  border-radius:9px;
+  padding:15px;
+}
+.job-aid-step span{
+  font:800 12px Manrope;
+  color:var(--green);
+  text-transform:uppercase;
+  letter-spacing:.08em;
+}
+.job-aid-step h4{font-size:16px;margin:4px 0 6px}
+.job-aid-step p{font-size:12px;color:var(--muted);margin:0}
 .scenario{
   background:#f5f7f4;
   border:1px solid var(--line);
@@ -442,13 +488,20 @@ section{padding:72px 0;border-top:1px solid var(--line)}
   padding:11px 16px;border-radius:7px;font-weight:700;
   font-size:12px;cursor:pointer;
 }
-.check-list{display:grid;gap:12px;margin:20px 0}
-.check-item{
-  display:flex;gap:12px;align-items:flex-start;
-  padding:13px;border:1px solid var(--line);border-radius:9px;
+.secondary-btn:hover{background:#f4f8f5}
+.quiz-q{
+  border:1px solid var(--line);
+  border-radius:10px;
+  padding:16px;
+  margin-bottom:14px;
 }
-.check-item input{margin-top:5px;accent-color:var(--green);width:17px;height:17px}
-.check-item label{font-size:13px;cursor:pointer}
+.quiz-q h3{font-size:15px;margin:0 0 10px}
+.quiz-opt{
+  display:flex;gap:10px;align-items:flex-start;
+  padding:8px 10px;border-radius:7px;cursor:pointer;font-size:13px;
+}
+.quiz-opt:hover{background:#f5f8f5}
+.quiz-opt input{margin-top:4px;accent-color:var(--green)}
 .score-card{
   background:var(--green-light);
   border-radius:12px;padding:22px;margin-top:20px;
@@ -463,6 +516,39 @@ section{padding:72px 0;border-top:1px solid var(--line)}
 }
 .reflection h3{margin:0 0 8px}
 .reflection p{font-size:13px;color:#5e5a4d;margin:0}
+.commit-chips{
+  display:flex;
+  flex-wrap:wrap;
+  gap:8px;
+  margin-top:14px;
+}
+.commit-chip{
+  border:1px solid #c9be96;
+  background:white;
+  color:var(--ink);
+  border-radius:30px;
+  padding:8px 14px;
+  font-size:12px;
+  font-weight:700;
+  cursor:pointer;
+}
+.commit-chip:hover{border-color:var(--green)}
+.commit-chip.selected{
+  background:var(--green);
+  color:white;
+  border-color:var(--green);
+}
+.commit-confirm{
+  display:none;
+  margin-top:12px;
+  padding:11px 14px;
+  border-radius:8px;
+  background:rgba(255,255,255,.75);
+  color:#285d49;
+  font-size:13px;
+  font-weight:600;
+}
+.commit-confirm.show{display:block}
 .case-note{
   border-left:3px solid var(--green);
   padding:12px 16px;
@@ -492,7 +578,7 @@ footer{
   .course-layout{grid-template-columns:1fr}
   .course-sidebar{position:static}
   .lesson-nav{grid-template-columns:repeat(2,1fr)}
-  .framework{grid-template-columns:1fr}
+  .framework,.job-aid-grid{grid-template-columns:1fr}
   .evaluation-grid{grid-template-columns:1fr}
 }
 @media(max-width:600px){
@@ -512,6 +598,12 @@ footer{
 @media(prefers-reduced-motion:reduce){
   html{scroll-behavior:auto}
   *{transition:none!important}
+}
+@media print{
+  body *{visibility:hidden}
+  #jobAidCard, #jobAidCard *{visibility:visible}
+  #jobAidCard{position:fixed;left:0;top:0;width:100%;border:2px solid #285d49}
+  #jobAidCard button{display:none}
 }
 </style>
 </head>
@@ -765,7 +857,7 @@ footer{
         </div>
         <div>
           <div class="story-label">Learning activity</div>
-          <p>Set expectations and introduce the learning objectives.</p>
+          <p>Set expectations and prime learners with a reflective opening prompt.</p>
         </div>
       </div>
       <div class="story-row">
@@ -795,9 +887,9 @@ footer{
       <div class="story-row">
         <div class="story-number">04</div>
         <div>
-          <div class="story-label">Strategy</div>
+          <div class="story-label">Strategy &amp; job aid</div>
           <h3>Pause–Verify–Protect</h3>
-          <p>Introduce a simple framework learners can use when uncertain.</p>
+          <p>Introduce a simple framework and printable quick-reference card learners can keep.</p>
         </div>
         <div>
           <div class="story-label">Learning activity</div>
@@ -825,7 +917,7 @@ footer{
         </div>
         <div>
           <div class="story-label">Learning activity</div>
-          <p>Complete a short knowledge check and identify one action to apply at work.</p>
+          <p>Complete a short knowledge check and select one concrete action to apply at work.</p>
         </div>
       </div>
     </div>
@@ -879,9 +971,9 @@ footer{
       <div class="lesson-kicker">Section 01 · Introduction</div>
       <h2>Working securely starts with everyday decisions.</h2>
       <p>
-        Think about how often you receive emails, open shared documents,
-        access company systems, or respond to requests from colleagues.
-        Each interaction is an opportunity to protect information.
+        In the next 15 minutes, you'll practise spotting common phishing red
+        flags and applying the <strong>Pause–Verify–Protect</strong> habit to
+        everyday remote-work decisions.
       </p>
 
       <div class="lesson-callout">
@@ -891,14 +983,6 @@ footer{
           Employees play an important role by recognizing unusual activity,
           protecting information, and reporting concerns.
         </p>
-      </div>
-
-      <h3>By the end of this course, you will be able to:</h3>
-      <div class="check-list">
-        <div class="check-item"><input type="checkbox" disabled checked><label>Recognize common signs of phishing and social engineering.</label></div>
-        <div class="check-item"><input type="checkbox" disabled checked><label>Evaluate suspicious messages and requests.</label></div>
-        <div class="check-item"><input type="checkbox" disabled checked><label>Choose safer responses to everyday security risks.</label></div>
-        <div class="check-item"><input type="checkbox" disabled checked><label>Apply Pause–Verify–Protect before taking action.</label></div>
       </div>
 
       <div class="reflection">
@@ -1008,22 +1092,21 @@ footer{
           not expecting an account notification, and the email asks her
           to provide her login details.
         </p>
-      </div>
 
-      <h3>What should Sarah do?</h3>
-      <div class="choice-list" data-question="sarah">
-        <button class="answer" data-correct="false">
-          A. Click the link to check whether the account is really affected.
-        </button>
-        <button class="answer" data-correct="true">
-          B. Avoid the link, verify the message through a trusted IT channel,
-          and report it using the organization's process.
-        </button>
-        <button class="answer" data-correct="false">
-          C. Reply to the email and ask the sender to confirm their identity.
-        </button>
+        <h3>What should Sarah do?</h3>
+        <div class="choice-list" data-scenario="sarah">
+          <button class="answer" data-correct="false" data-feedback="It's understandable to want to resolve an account warning quickly before it interrupts your work, but clicking links inside an unexpected email can lead to a fake login page designed to capture credentials.">
+            A. Click the link to check whether the account is really affected.
+          </button>
+          <button class="answer" data-correct="true" data-feedback="Exactly right. Avoiding the link and checking through an independently known IT channel protects Sarah's credentials while alerting security so they can warn other staff.">
+            B. Avoid the link, verify the message through a trusted IT channel, and report it using the organization's process.
+          </button>
+          <button class="answer" data-correct="false" data-feedback="Checking directly sounds cautious, but replying to the email just reaches the same sender—who can easily confirm their own story.">
+            C. Reply to the email and ask the sender to confirm their identity.
+          </button>
+        </div>
+        <div class="feedback" role="status"></div>
       </div>
-      <div class="feedback" id="feedback-sarah" aria-live="polite"></div>
 
       <div class="lesson-callout">
         <strong>Key learning point</strong>
@@ -1037,52 +1120,52 @@ footer{
 
     <!-- LESSON 4 -->
     <article class="lesson" data-section="3">
-      <div class="lesson-kicker">Section 04 · Practical framework</div>
+      <div class="lesson-kicker">Section 04 · Practical framework &amp; job aid</div>
       <h2>Use Pause–Verify–Protect.</h2>
       <p>
-        When a message or request feels unusual, use this simple sequence
-        before taking action.
+        When a message or request feels unusual, keep this quick-reference card
+        handy before taking action.
       </p>
 
-      <div class="framework">
-        <article class="framework-card">
-          <div class="letter">01</div>
-          <h3>Pause</h3>
-          <p>
-            Do not rush. Avoid clicking unexpected links, opening unfamiliar
-            attachments, or sharing information under pressure.
-          </p>
-        </article>
-        <article class="framework-card">
-          <div class="letter">02</div>
-          <h3>Verify</h3>
-          <p>
-            Check the sender and request. Contact the person or department
-            using a trusted phone number, known website, or established channel.
-          </p>
-        </article>
-        <article class="framework-card">
-          <div class="letter">03</div>
-          <h3>Protect</h3>
-          <p>
-            Follow your organization's reporting procedure. If you already
-            interacted with the message, report it promptly and follow
-            IT or security guidance.
-          </p>
-        </article>
+      <div class="job-aid" id="jobAidCard">
+        <div class="job-aid-top">
+          <div>
+            <span class="job-aid-badge">Quick-reference job aid</span>
+            <h3 style="margin:8px 0 0;font-size:19px">Pause–Verify–Protect Checklist</h3>
+          </div>
+          <button type="button" class="secondary-btn" onclick="window.print()">Print / Save reference card</button>
+        </div>
+        <div class="job-aid-grid">
+          <div class="job-aid-step">
+            <span>Step 01</span>
+            <h4>Pause</h4>
+            <p>Stop before clicking links, opening attachments, or replying to urgent requests.</p>
+          </div>
+          <div class="job-aid-step">
+            <span>Step 02</span>
+            <h4>Verify</h4>
+            <p>Confirm the sender and request via a known directory, phone number, or internal chat.</p>
+          </div>
+          <div class="job-aid-step">
+            <span>Step 03</span>
+            <h4>Protect</h4>
+            <p>Report suspicious messages to IT/Security immediately—especially if you already clicked.</p>
+          </div>
+        </div>
       </div>
 
       <div class="scenario">
-        <h3>Put the framework into practice</h3>
+        <div class="scenario-header">
+          <span>Worked example</span>
+          <span>Put the framework into practice</span>
+        </div>
         <p>
           You receive an unexpected message from a senior leader asking
           you to purchase gift cards and send the codes immediately.
         </p>
         <p><strong>Pause:</strong> Do not purchase anything under pressure.</p>
-        <p><strong>Verify:</strong> Contact the person through a known,
-          independent communication channel.</p>
-        <p><strong>Protect:</strong> Report the suspicious request according
-          to your organization's procedures.</p>
+        <p><strong>Verify:</strong> Contact the person through a known, independent communication channel.</p>
+        <p><strong>Protect:</strong> Report the suspicious request according to your organization's procedures.</p>
       </div>
 
       <div class="lesson-callout">
@@ -1107,121 +1190,123 @@ footer{
         <div class="scenario-header"><span>Scenario 1 · Password security</span></div>
         <h3>You need to remember several work passwords.</h3>
         <p>A colleague suggests saving them in a document on your desktop.</p>
-        <div class="choice-list" data-question="password">
-          <button class="answer" data-correct="false">Save the passwords in a document with a memorable filename.</button>
-          <button class="answer" data-correct="true">Use an organization-approved password manager and follow password policy.</button>
-          <button class="answer" data-correct="false">Reuse one strong password for all work accounts.</button>
+        <div class="choice-list" data-scenario="p1">
+          <button class="answer" data-correct="false" data-feedback="Keeping passwords in a local file is fast when you're juggling dozens of logins, but anyone who gains access to your computer or synced desktop folder can read every credential in plain text.">
+            Save the passwords in a document with a memorable filename.
+          </button>
+          <button class="answer" data-correct="true" data-feedback="Correct. An approved password manager encrypts your credentials and makes it easy to use strong, unique passwords without memorizing them all.">
+            Use an organization-approved password manager and follow password policy.
+          </button>
+          <button class="answer" data-correct="false" data-feedback="Using one complex password feels easier to manage, but if a single service is breached, attackers can reuse that password across your other work accounts.">
+            Reuse one strong password for all work accounts.
+          </button>
         </div>
-        <div class="feedback" id="feedback-password" aria-live="polite"></div>
+        <div class="feedback" role="status"></div>
       </div>
 
       <div class="scenario">
         <div class="scenario-header"><span>Scenario 2 · Public spaces</span></div>
         <h3>You are working at an airport.</h3>
         <p>You need to review a document containing confidential company information.</p>
-        <div class="choice-list" data-question="airport">
-          <button class="answer" data-correct="false">Open the document in a public area as long as you work quickly.</button>
-          <button class="answer" data-correct="true">Move to a more private location and follow company rules for secure access and handling.</button>
-          <button class="answer" data-correct="false">Ask someone nearby to watch your laptop while you step away.</button>
+        <div class="choice-list" data-scenario="p2">
+          <button class="answer" data-correct="false" data-feedback="It's tempting to knock out a quick review while waiting at a gate, but crowded terminals make shoulder-surfing easy—even a brief glance or phone camera can expose sensitive details.">
+            Open the document in a public area as long as you work quickly.
+          </button>
+          <button class="answer" data-correct="true" data-feedback="Well done. Moving to a private spot (or using a privacy screen and secure connection) protects confidential records from casual onlookers.">
+            Move to a more private location and follow company rules for secure access and handling.
+          </button>
+          <button class="answer" data-correct="false" data-feedback="People around you usually seem helpful, but leaving an unlocked device unattended transfers physical access to a stranger.">
+            Ask someone nearby to watch your laptop while you step away.
+          </button>
         </div>
-        <div class="feedback" id="feedback-airport" aria-live="polite"></div>
+        <div class="feedback" role="status"></div>
       </div>
 
       <div class="scenario">
         <div class="scenario-header"><span>Scenario 3 · Incident response</span></div>
         <h3>You accidentally clicked a suspicious link.</h3>
         <p>You are worried that you may have exposed your account details.</p>
-        <div class="choice-list" data-question="incident">
-          <button class="answer" data-correct="false">Delete the email and wait to see whether anything happens.</button>
-          <button class="answer" data-correct="false">Ignore it because you did not notice anything unusual.</button>
-          <button class="answer" data-correct="true">Report it promptly through the organization's security process and follow IT instructions.</button>
+        <div class="choice-list" data-scenario="p3">
+          <button class="answer" data-correct="false" data-feedback="Deleting the email feels like cleaning up the mistake, but it removes useful evidence and delays security teams from locking down compromised credentials.">
+            Delete the email and wait to see whether anything happens.
+          </button>
+          <button class="answer" data-correct="false" data-feedback="Many phishing pages show a blank screen or redirect to a real website so nothing looks wrong—meaning compromise often happens silently.">
+            Ignore it because you did not notice anything unusual.
+          </button>
+          <button class="answer" data-correct="true" data-feedback="Exactly right. Quick reporting lets IT reset sessions or passwords immediately and contain the risk before damage spreads.">
+            Report it promptly through the organization's security process and follow IT instructions.
+          </button>
         </div>
-        <div class="feedback" id="feedback-incident" aria-live="polite"></div>
-      </div>
-
-      <div class="lesson-callout">
-        <strong>Why practice matters</strong>
-        <p>
-          Decision-making practice helps learners connect guidance with
-          the kinds of situations they may encounter during everyday work.
-        </p>
+        <div class="feedback" role="status"></div>
       </div>
     </article>
 
     <!-- LESSON 6 -->
     <article class="lesson" data-section="5">
-      <div class="lesson-kicker">Section 06 · Knowledge check</div>
+      <div class="lesson-kicker">Section 06 · Assessment and reflection</div>
       <h2>Check what you've learned.</h2>
       <p>
         Answer all four questions. Choose the best response based on the
-        information covered in this course. You can review your answers
-        and explanations after submitting.
+        information covered in this course. You can review your score after submitting.
       </p>
 
       <form id="quizForm">
-        <div class="scenario">
+        <div class="quiz-q">
           <h3>1. Which is a common warning sign of phishing?</h3>
-          <div class="choice-list">
-            <label class="answer"><input type="radio" name="q1" value="a"> A message from a colleague you were expecting.</label>
-            <label class="answer"><input type="radio" name="q1" value="b"> An urgent, unexpected request for login details.</label>
-            <label class="answer"><input type="radio" name="q1" value="c"> A routine calendar invitation you recognize.</label>
-          </div>
-          <div class="feedback" id="quiz-feedback-1"></div>
+          <label class="quiz-opt"><input type="radio" name="q1" value="a"> A message from a colleague you were expecting.</label>
+          <label class="quiz-opt"><input type="radio" name="q1" value="b"> An urgent, unexpected request for login details.</label>
+          <label class="quiz-opt"><input type="radio" name="q1" value="c"> A routine calendar invitation you recognize.</label>
         </div>
 
-        <div class="scenario">
+        <div class="quiz-q">
           <h3>2. What is the safest way to verify an unexpected IT request?</h3>
-          <div class="choice-list">
-            <label class="answer"><input type="radio" name="q2" value="a"> Reply directly to the suspicious message.</label>
-            <label class="answer"><input type="radio" name="q2" value="b"> Use the link provided in the message.</label>
-            <label class="answer"><input type="radio" name="q2" value="c"> Contact IT using a trusted, independently verified channel.</label>
-          </div>
-          <div class="feedback" id="quiz-feedback-2"></div>
+          <label class="quiz-opt"><input type="radio" name="q2" value="a"> Reply directly to the suspicious message.</label>
+          <label class="quiz-opt"><input type="radio" name="q2" value="b"> Use the link provided in the message.</label>
+          <label class="quiz-opt"><input type="radio" name="q2" value="c"> Contact IT using a trusted, independently verified channel.</label>
         </div>
 
-        <div class="scenario">
+        <div class="quiz-q">
           <h3>3. What should you do if you accidentally click a suspicious link?</h3>
-          <div class="choice-list">
-            <label class="answer"><input type="radio" name="q3" value="a"> Report it promptly and follow your organization's incident procedures.</label>
-            <label class="answer"><input type="radio" name="q3" value="b"> Delete the message and say nothing.</label>
-            <label class="answer"><input type="radio" name="q3" value="c"> Forward the link to coworkers to ask if it looks safe.</label>
-          </div>
-          <div class="feedback" id="quiz-feedback-3"></div>
+          <label class="quiz-opt"><input type="radio" name="q3" value="a"> Report it promptly and follow your organization's incident procedures.</label>
+          <label class="quiz-opt"><input type="radio" name="q3" value="b"> Delete the message and say nothing.</label>
+          <label class="quiz-opt"><input type="radio" name="q3" value="c"> Forward the link to coworkers to ask if it looks safe.</label>
         </div>
 
-        <div class="scenario">
+        <div class="quiz-q">
           <h3>4. What does Verify mean in Pause–Verify–Protect?</h3>
-          <div class="choice-list">
-            <label class="answer"><input type="radio" name="q4" value="a"> Assume a familiar display name is legitimate.</label>
-            <label class="answer"><input type="radio" name="q4" value="b"> Check the request through a trusted, independent channel.</label>
-            <label class="answer"><input type="radio" name="q4" value="c"> Respond quickly so the request does not expire.</label>
-          </div>
-          <div class="feedback" id="quiz-feedback-4"></div>
+          <label class="quiz-opt"><input type="radio" name="q4" value="a"> Assume a familiar display name is legitimate.</label>
+          <label class="quiz-opt"><input type="radio" name="q4" value="b"> Check the request through a trusted, independent channel.</label>
+          <label class="quiz-opt"><input type="radio" name="q4" value="c"> Respond quickly so the request does not expire.</label>
         </div>
 
-        <button type="submit" class="action-btn">Submit knowledge check</button>
+        <div style="display:flex;gap:10px;flex-wrap:wrap;margin-top:14px">
+          <button type="submit" class="action-btn">Submit knowledge check</button>
+          <button type="button" class="secondary-btn" id="resetQuiz">Try again</button>
+        </div>
       </form>
 
-      <div class="score-card" id="quizResult" style="display:none" aria-live="polite">
-        <strong id="scoreNumber">0 / 4</strong>
-        <p id="scoreMessage"></p>
-        <button type="button" class="secondary-btn" id="retryQuiz">Try again</button>
+      <div class="score-card" id="scoreCard">
+        <strong id="scoreValue">0 / 4</strong>
+        <p id="scoreMsg">Select an answer for all four questions and click Submit knowledge check.</p>
       </div>
 
       <div class="reflection">
         <h3>Make it practical</h3>
-        <p>
-          Before finishing, identify one action you can apply in your own
-          work. For example: checking the sender before responding,
-          verifying unusual requests, or reporting suspicious activity.
-        </p>
+        <p>Pick one habit you will apply on your next workday:</p>
+        <div class="commit-chips" id="commitChips">
+          <button type="button" class="commit-chip" data-habit="Check the full sender address before clicking links">Check full sender addresses</button>
+          <button type="button" class="commit-chip" data-habit="Verify urgent requests using a separate, trusted channel">Verify urgent requests separately</button>
+          <button type="button" class="commit-chip" data-habit="Report suspicious messages right away instead of deleting them">Report suspicious activity promptly</button>
+        </div>
+        <div class="commit-confirm" id="commitConfirm" role="status"></div>
       </div>
     </article>
 
     <div class="lesson-controls">
-      <button class="secondary-btn" id="previousLesson" type="button">← Previous</button>
-      <button class="next-btn" id="nextLesson" type="button">Continue →</button>
+      <button type="button" class="secondary-btn" id="prevBtn" disabled>← Previous</button>
+      <button type="button" class="next-btn" id="nextBtn">Continue →</button>
     </div>
+
   </main>
 </div>
 </div>
@@ -1282,6 +1367,7 @@ footer{
       <div class="eyebrow">Design reflection</div>
       <h2>What this project demonstrates.</h2>
     </div>
+
     <div class="case-grid">
       <div class="big-statement">
         The goal is not simply to teach employees what phishing is. It is to help them recognize it and know what to do next.
@@ -1313,204 +1399,125 @@ footer{
   </div>
 </section>
 
-<footer>
-  <div class="wrap" style="display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap">
+<div class="wrap">
+  <footer>
     <span>© 2026 Rathesa Kodeeswaran</span>
     <span>Learning Design · Instructional Design · UX</span>
-    <a href="index.html">Back to portfolio ↑</a>
-  </div>
-</footer>
+    <a href="#top" onclick="window.scrollTo({top:0,behavior:'smooth'});return false;">Back to portfolio ↑</a>
+  </footer>
+</div>
 
 <script>
-const lessons = [...document.querySelectorAll(".lesson")];
-const navButtons = [...document.querySelectorAll(".lesson-nav button")];
-const progressFill = document.getElementById("progressFill");
-const progressText = document.getElementById("progressText");
-const previousButton = document.getElementById("previousLesson");
-const nextButton = document.getElementById("nextLesson");
+(function(){
+  const lessons = Array.from(document.querySelectorAll('.lesson'));
+  const navBtns = Array.from(document.querySelectorAll('.lesson-nav button'));
+  const prevBtn = document.getElementById('prevBtn');
+  const nextBtn = document.getElementById('nextBtn');
+  const progressFill = document.getElementById('progressFill');
+  const progressText = document.getElementById('progressText');
+  const completed = new Set();
+  let current = 0;
 
-let currentLesson = 0;
-const completed = new Set();
-
-function updateProgress(){
-  const count = completed.size;
-  progressFill.style.width = (count / lessons.length * 100) + "%";
-  progressText.textContent = count + " of " + lessons.length + " sections completed";
-
-  navButtons.forEach((button,index)=>{
-    button.classList.toggle("completed",completed.has(index));
-  });
-}
-
-function showLesson(index){
-  currentLesson = Math.max(0,Math.min(index,lessons.length-1));
-
-  lessons.forEach((lesson,i)=>{
-    lesson.classList.toggle("active",i===currentLesson);
-  });
-
-  navButtons.forEach((button,i)=>{
-    button.classList.toggle("active",i===currentLesson);
-  });
-
-  previousButton.disabled = currentLesson===0;
-  previousButton.style.opacity = currentLesson===0 ? ".4" : "1";
-
-  nextButton.textContent = currentLesson===lessons.length-1
-    ? "Finish course"
-    : "Continue →";
-
-  document.getElementById("course").scrollIntoView({behavior:"smooth"});
-}
-
-navButtons.forEach(button=>{
-  button.addEventListener("click",()=>{
-    showLesson(Number(button.dataset.lesson));
-  });
-});
-
-previousButton.addEventListener("click",()=>{
-  showLesson(currentLesson-1);
-});
-
-nextButton.addEventListener("click",()=>{
-  completed.add(currentLesson);
-  updateProgress();
-
-  if(currentLesson===lessons.length-1){
-    document.getElementById("progressText").textContent =
-      completed.size + " of " + lessons.length + " sections completed · Course finished";
-    nextButton.textContent="Course completed ✓";
-    nextButton.disabled=true;
-    return;
-  }
-
-  showLesson(currentLesson+1);
-});
-
-const scenarioExplanations = {
-  sarah:{
-    correct:"Correct. Sarah should avoid the link and verify the request independently. Reporting it through the organization's approved process helps the security team investigate.",
-    incorrect:"Not the safest response. Clicking the link or replying can expose information or continue the interaction with a suspicious sender. Use a trusted channel to verify the request."
-  },
-  password:{
-    correct:"Correct. An organization-approved password manager helps protect credentials and supports the organization's security requirements.",
-    incorrect:"Storing passwords in ordinary documents or reusing passwords can increase the impact of an exposed account. Follow organizational password guidance and use approved tools."
-  },
-  airport:{
-    correct:"Correct. Confidential information should be accessed and handled in accordance with organizational security policies. A more private setting can reduce the risk of visual exposure or unauthorized access.",
-    incorrect:"A public setting can expose confidential information to people nearby. Follow company rules for secure access and choose a suitable environment."
-  },
-  incident:{
-    correct:"Correct. Prompt reporting gives the security team an opportunity to assess the situation and advise on next steps. Follow their instructions rather than assuming nothing happened.",
-    incorrect:"Ignoring or hiding a possible incident can delay an appropriate response. Report it promptly, even if you are unsure whether information was exposed."
-  }
-};
-
-document.querySelectorAll(".choice-list[data-question]").forEach(group=>{
-  const question=group.dataset.question;
-  const feedback=document.getElementById("feedback-"+question);
-  const buttons=[...group.querySelectorAll(".answer")];
-
-  buttons.forEach(button=>{
-    button.addEventListener("click",()=>{
-      if(group.dataset.answered==="true")return;
-      group.dataset.answered="true";
-
-      const correct=button.dataset.correct==="true";
-      button.classList.add(correct?"correct":"incorrect");
-
-      buttons.forEach(item=>{
-        item.disabled=true;
-        if(item.dataset.correct==="true")item.classList.add("correct");
-      });
-
-      feedback.className="feedback show "+(correct?"good":"bad");
-      feedback.innerHTML="<strong>"+(correct?"That's the safer choice.":"Let's review that choice.")+
-        "</strong><p>"+scenarioExplanations[question][correct?"correct":"incorrect"]+"</p>";
+  function updateProgress(){
+    const pct = Math.round((completed.size / lessons.length) * 100);
+    progressFill.style.width = pct + '%';
+    progressText.textContent = completed.size + ' of ' + lessons.length + ' sections completed';
+    navBtns.forEach((btn, idx) => {
+      btn.classList.toggle('active', idx === current);
+      btn.classList.toggle('completed', completed.has(idx));
     });
-  });
-});
-
-const quizAnswers={
-  q1:{
-    answer:"b",
-    correct:"Correct. Urgency combined with an unexpected request for credentials is a common phishing warning sign.",
-    incorrect:"Look for an unexpected request for sensitive information combined with pressure to act quickly."
-  },
-  q2:{
-    answer:"c",
-    correct:"Correct. Use a trusted, independently verified channel instead of contact details or links provided in a suspicious message.",
-    incorrect:"Do not rely on the suspicious message to verify itself. Use an established contact method."
-  },
-  q3:{
-    answer:"a",
-    correct:"Correct. Prompt reporting helps the security team assess possible exposure and advise on appropriate next steps.",
-    incorrect:"Do not ignore a possible incident. Report it promptly, even if you are unsure whether anything was exposed."
-  },
-  q4:{
-    answer:"b",
-    correct:"Correct. Verification means checking the sender and request through a trusted, independent channel.",
-    incorrect:"Verification means independently confirming that the sender and request are legitimate before taking action."
   }
-};
 
-document.getElementById("quizForm").addEventListener("submit",event=>{
-  event.preventDefault();
+  function goTo(index){
+    completed.add(current);
+    current = Math.max(0, Math.min(lessons.length - 1, index));
+    lessons.forEach((el, idx) => el.classList.toggle('active', idx === current));
+    prevBtn.disabled = current === 0;
+    nextBtn.textContent = current === lessons.length - 1 ? 'Finish course ✓' : 'Continue →';
+    updateProgress();
+  }
 
-  let score=0;
-  let answered=0;
+  navBtns.forEach(btn => {
+    btn.addEventListener('click', () => goTo(Number(btn.dataset.lesson)));
+  });
 
-  Object.entries(quizAnswers).forEach(([question,data],index)=>{
-    const selected=document.querySelector('input[name="'+question+'"]:checked');
-    const feedback=document.getElementById("quiz-feedback-"+(index+1));
-
-    if(selected){
-      answered++;
-      const correct=selected.value===data.answer;
-      if(correct)score++;
-
-      feedback.className="feedback show "+(correct?"good":"bad");
-      feedback.innerHTML="<strong>"+(correct?"Correct.":"Review this answer.")+
-        "</strong><p>"+data[correct?"correct":"incorrect"]+"</p>";
-    }else{
-      feedback.className="feedback show bad";
-      feedback.innerHTML="<strong>Not answered.</strong><p>Please choose an answer and try again.</p>";
+  prevBtn.addEventListener('click', () => goTo(current - 1));
+  nextBtn.addEventListener('click', () => {
+    if (current < lessons.length - 1) {
+      goTo(current + 1);
+    } else {
+      completed.add(current);
+      updateProgress();
     }
   });
 
-  const result=document.getElementById("quizResult");
-  document.getElementById("scoreNumber").textContent=score+" / 4";
-
-  let message="";
-  if(score===4){
-    message="Excellent work. You demonstrated a strong understanding of the key ideas in this course.";
-  }else if(score>=2){
-    message="Good effort. Review the explanations for the questions you missed, then try again.";
-  }else{
-    message="Take another look at the lessons and feedback. The goal is to understand why each response is safer.";
-  }
-
-  if(answered<4){
-    message="You answered "+answered+" of 4 questions. Complete the remaining questions to assess your understanding.";
-  }
-
-  document.getElementById("scoreMessage").textContent=message;
-  result.style.display="block";
-  result.scrollIntoView({behavior:"smooth",block:"center"});
-});
-
-document.getElementById("retryQuiz").addEventListener("click",()=>{
-  document.getElementById("quizForm").reset();
-
-  document.querySelectorAll('[id^="quiz-feedback-"]').forEach(feedback=>{
-    feedback.className="feedback";
-    feedback.innerHTML="";
+  // Scenario choices with empathetic feedback
+  document.querySelectorAll('.choice-list').forEach(group => {
+    const buttons = Array.from(group.querySelectorAll('.answer'));
+    const fb = group.nextElementSibling;
+    buttons.forEach(btn => {
+      btn.addEventListener('click', () => {
+        const isRight = btn.dataset.correct === 'true';
+        buttons.forEach(b => {
+          b.disabled = true;
+          if (b.dataset.correct === 'true') b.classList.add('correct');
+        });
+        if (!isRight) btn.classList.add('incorrect');
+        fb.className = 'feedback show ' + (isRight ? 'good' : 'bad');
+        fb.innerHTML = '<strong>' + (isRight ? 'Safer choice' : 'Consider the risk') + '</strong><p>' + btn.dataset.feedback + '</p>';
+      });
+    });
   });
 
-  document.getElementById("quizResult").style.display="none";
-});
-</script>
+  // Knowledge check
+  const answers = { q1: 'b', q2: 'c', q3: 'a', q4: 'b' };
+  const quizForm = document.getElementById('quizForm');
+  const scoreValue = document.getElementById('scoreValue');
+  const scoreMsg = document.getElementById('scoreMsg');
 
+  quizForm.addEventListener('submit', e => {
+    e.preventDefault();
+    let score = 0;
+    let answered = 0;
+    Object.keys(answers).forEach(q => {
+      const checked = quizForm.querySelector('input[name="' + q + '"]:checked');
+      if (checked) {
+        answered++;
+        if (checked.value === answers[q]) score++;
+      }
+    });
+    if (answered < 4) {
+      scoreMsg.textContent = 'Please answer all four questions before submitting.';
+      return;
+    }
+    scoreValue.textContent = score + ' / 4';
+    scoreMsg.textContent = score === 4
+      ? 'Great work—you spotted the warning signs and chose safe verification and reporting actions.'
+      : 'Review any missed questions above—focus on verifying unexpected requests independently and reporting promptly.';
+    completed.add(5);
+    updateProgress();
+  });
+
+  document.getElementById('resetQuiz').addEventListener('click', () => {
+    quizForm.reset();
+    scoreValue.textContent = '0 / 4';
+    scoreMsg.textContent = 'Select an answer for all four questions and click Submit knowledge check.';
+  });
+
+  // Action commitment chips
+  const chips = Array.from(document.querySelectorAll('.commit-chip'));
+  const confirmBox = document.getElementById('commitConfirm');
+  chips.forEach(chip => {
+    chip.addEventListener('click', () => {
+      chips.forEach(c => c.classList.remove('selected'));
+      chip.classList.add('selected');
+      confirmBox.textContent = 'Your focus habit: ' + chip.dataset.habit + '.';
+      confirmBox.classList.add('show');
+    });
+  });
+
+  updateProgress();
+})();
+</script>
 </body>
 </html>
