@@ -1,4 +1,3 @@
-
 <!DOCTYPE html>
 <html lang="en">
 <head>
@@ -6,6 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <meta name="theme-color" content="#f7f7f4">
 <title>FirstSteps | Employee Onboarding Experience</title>
+<meta name="description" content="A digital onboarding concept helping new employees navigate their first 30 days with structured pathways, progress tracking, and point-of-need resources.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
@@ -26,14 +26,21 @@
  --radius:16px;
 }
 *{box-sizing:border-box}
-html{scroll-behavior:smooth}
+html{scroll-behavior:smooth;scroll-padding-top:80px}
 body{margin:0;background:var(--cream);color:var(--ink);font-family:"DM Sans",sans-serif;line-height:1.6}
 h1,h2,h3,h4{font-family:"Manrope",sans-serif;line-height:1.25}
-button{font:inherit;cursor:pointer}
+button,input{font:inherit}
+button{cursor:pointer}
+button:focus-visible,a:focus-visible,input:focus-visible{
+ outline:3px solid var(--green);
+ outline-offset:3px;
+}
 a{text-decoration:none;color:inherit}
-.topbar{background:#fff;border-bottom:1px solid var(--line);padding:18px 6%;display:flex;justify-content:space-between;align-items:center}
+.topbar{background:#fff;border-bottom:1px solid var(--line);padding:18px 6%;display:flex;justify-content:space-between;align-items:center;position:sticky;top:0;z-index:20}
 .brand{font-family:Manrope;font-weight:800;letter-spacing:-.5px;color:var(--forest)}
 .topbar nav{display:flex;gap:26px;font-size:13px;color:var(--muted)}
+.topbar nav a,.back{font-weight:600}
+.topbar nav a:hover,.back:hover{color:var(--forest)}
 .back{font-size:13px;color:var(--muted)}
 .container{max-width:1160px;margin:auto;padding:0 28px}
 .hero{background:#fff;padding:76px 0 55px}
@@ -52,6 +59,16 @@ a{text-decoration:none;color:inherit}
 .problem{background:#edf3ee;border-left:4px solid var(--green);padding:23px 26px;border-radius:0 13px 13px 0;margin-top:26px}
 .problem strong{display:block;color:var(--forest);margin-bottom:6px}
 .problem p{margin:0;color:#617369;font-size:13px}
+.compare-grid{display:grid;grid-template-columns:1fr 1fr;gap:18px;margin-top:22px}
+.compare-card{background:#fff;border:1px solid var(--line);border-radius:14px;padding:22px}
+.compare-card.before{border-top:4px solid #b5c0b9}
+.compare-card.after{border-top:4px solid var(--green);background:#fbfdfb}
+.compare-tag{display:inline-block;font-size:10px;font-weight:800;text-transform:uppercase;letter-spacing:1px;padding:4px 9px;border-radius:20px;margin-bottom:10px}
+.compare-card.before .compare-tag{background:#edf1ee;color:#5c6b62}
+.compare-card.after .compare-tag{background:var(--mint);color:var(--forest)}
+.compare-card h3{font-size:16px;margin:0 0 8px;color:var(--forest)}
+.compare-card ul{margin:8px 0 0;padding-left:18px;font-size:13px;color:var(--muted)}
+.compare-card li{margin-bottom:6px}
 .grid-2{display:grid;grid-template-columns:1fr 1fr;gap:22px;margin-top:27px}
 .panel{background:#fff;border:1px solid var(--line);border-radius:var(--radius);padding:24px}
 .panel h3{font-size:16px;margin:0 0 10px;color:var(--forest)}
@@ -72,7 +89,7 @@ a{text-decoration:none;color:inherit}
 .prototype-intro{display:flex;justify-content:space-between;gap:20px;align-items:end;margin-bottom:24px}
 .prototype-intro p{max-width:690px;color:var(--muted);font-size:13px}
 .demo-shell{background:#e9eee9;border-radius:20px;padding:20px;box-shadow:0 18px 50px rgba(30,65,45,.07)}
-.app{background:#fff;border:1px solid #e1e8e1;border-radius:14px;overflow:hidden;min-height:690px;display:grid;grid-template-columns:205px 1fr}
+.app{background:#fff;border:1px solid #e1e8e1;border-radius:14px;overflow:hidden;min-height:690px;display:grid;grid-template-columns:215px 1fr}
 .sidebar{background:#244b3d;color:#fff;padding:23px 15px}
 .app-logo{font-family:Manrope;font-size:19px;font-weight:800;padding:0 10px 22px}
 .app-logo span{color:#b5d6be}
@@ -81,99 +98,107 @@ a{text-decoration:none;color:inherit}
 .profile small{display:block;color:#bfd0c4;font-size:10px}
 .profile strong{font-size:11px}
 .nav-label{font-size:9px;text-transform:uppercase;letter-spacing:1.4px;color:#b5c8bc;padding:12px 10px 7px}
-.nav-item{padding:10px;border-radius:8px;color:#e1eae3;font-size:11px;margin:3px 0;cursor:pointer;display:flex;gap:9px;align-items:center}
+.nav-item{width:100%;text-align:left;border:0;background:transparent;padding:10px;border-radius:8px;color:#e1eae3;font-size:11px;margin:3px 0;display:flex;gap:9px;align-items:center;font-weight:600}
 .nav-item.active,.nav-item:hover{background:#3b6653;color:#fff}
+.mobile-nav{display:none;gap:6px;flex-wrap:wrap;margin-bottom:16px}
+.mobile-nav button{border:1px solid var(--line);background:#fff;border-radius:20px;padding:6px 11px;font-size:11px;font-weight:700;color:var(--muted)}
+.mobile-nav button.active{background:var(--forest);color:#fff;border-color:var(--forest)}
 .app-main{padding:25px;background:#f8faf8;min-width:0}
-.app-top{display:flex;justify-content:space-between;align-items:center;margin-bottom:22px;gap:12px}
+.app-top{display:flex;justify-content:space-between;align-items:center;margin-bottom:22px;gap:12px;flex-wrap:wrap}
 .app-top strong{font-size:11px;color:var(--forest)}
 .app-top small{color:#87948b;font-size:10px}
+.role-switch{display:inline-flex;background:#e8eee9;padding:3px;border-radius:20px;gap:3px}
+.role-switch button{border:0;background:transparent;padding:5px 11px;border-radius:17px;font-size:10px;font-weight:700;color:var(--muted)}
+.role-switch button.active{background:#fff;color:var(--forest);box-shadow:0 2px 6px rgba(0,0,0,.06)}
 .page-view{display:none}
 .page-view.active{display:block}
 .welcome h2{font-size:22px;color:var(--forest);margin:0 0 5px}
-.welcome p{font-size:11px;color:var(--muted);margin:0}
+.welcome p{font-size:12px;color:var(--muted);margin:0}
 .welcome-banner{background:#eaf3ed;border:1px solid #dce9df;border-radius:13px;padding:20px;margin-top:18px;display:flex;justify-content:space-between;gap:15px;align-items:center}
 .welcome-banner h3{font-size:16px;color:var(--forest);margin:0 0 5px}
-.welcome-banner p{font-size:10px;color:#63786b;margin:0}
+.welcome-banner p{font-size:11px;color:#63786b;margin:0}
 .welcome-art{width:66px;height:66px;flex-shrink:0;border-radius:50%;background:#d4e5d8;display:grid;place-items:center;font-size:29px;color:var(--forest)}
 .progress-card{background:#fff;border:1px solid var(--line);border-radius:12px;padding:17px;margin-top:14px}
 .progress-head{display:flex;justify-content:space-between;align-items:center;gap:10px}
-.progress-head h3{font-size:12px;margin:0;color:var(--forest)}
+.progress-head h3{font-size:13px;margin:0;color:var(--forest)}
 .progress-number{font-family:Manrope;font-size:21px;font-weight:800;color:var(--forest)}
 .progress-track{height:8px;background:#e8eee9;border-radius:10px;overflow:hidden;margin-top:12px}
 .progress-fill{height:100%;background:var(--green);border-radius:10px;transition:width .3s}
-.progress-label{display:flex;justify-content:space-between;font-size:9px;color:var(--muted);margin-top:7px}
+.progress-label{display:flex;justify-content:space-between;font-size:10px;color:var(--muted);margin-top:7px}
 .dashboard-grid{display:grid;grid-template-columns:1.25fr 1fr;gap:13px;margin-top:14px}
 .dash-card{background:#fff;border:1px solid var(--line);border-radius:12px;padding:17px;min-width:0}
-.dash-card h3{font-size:12px;color:var(--forest);margin:0 0 12px}
+.dash-card h3{font-size:13px;color:var(--forest);margin:0 0 12px}
 .task-row{display:flex;gap:10px;align-items:flex-start;padding:10px 0;border-bottom:1px solid #edf0ed}
 .task-row:last-child{border:0}
 .task-icon{width:31px;height:31px;background:var(--mint);border-radius:9px;display:grid;place-items:center;flex-shrink:0;font-size:13px}
-.task-row strong{display:block;font-size:10px}
-.task-row small{display:block;color:var(--muted);font-size:9px}
+.task-row strong{display:block;font-size:11px}
+.task-row small{display:block;color:var(--muted);font-size:10px}
 .task-row button{margin-left:auto;white-space:nowrap}
-.primary-btn,.secondary-btn{border:0;border-radius:8px;padding:9px 13px;font-weight:700;font-size:10px}
+.primary-btn,.secondary-btn{border:0;border-radius:8px;padding:9px 13px;font-weight:700;font-size:11px}
 .primary-btn{background:var(--forest);color:#fff}
 .primary-btn:hover{background:#376b55}
 .secondary-btn{background:#edf2ed;color:var(--forest)}
+.secondary-btn:hover{background:#dfe8e0}
 .stage-list{display:grid;gap:10px}
 .stage{border:1px solid var(--line);background:#fff;border-radius:11px;padding:13px;display:flex;gap:11px;align-items:center}
-.stage-icon{width:34px;height:34px;background:var(--mint);border-radius:10px;display:grid;place-items:center;color:var(--forest);flex-shrink:0}
-.stage strong{font-size:10px;display:block}
-.stage small{font-size:9px;color:var(--muted)}
-.stage-status{margin-left:auto;font-size:9px;color:var(--green);font-weight:700;white-space:nowrap}
+.stage-icon{width:34px;height:34px;background:var(--mint);border-radius:10px;display:grid;place-items:center;color:var(--forest);flex-shrink:0;font-weight:800;font-size:12px}
+.stage strong{font-size:11px;display:block}
+.stage small{font-size:10px;color:var(--muted)}
+.stage-status{margin-left:auto;font-size:10px;color:var(--green);font-weight:700;white-space:nowrap}
 .view-title{font-size:21px;color:var(--forest);margin:0 0 5px}
-.view-subtitle{font-size:11px;color:var(--muted);margin:0 0 20px}
-.tab-row{display:flex;gap:7px;flex-wrap:wrap;margin:16px 0}
-.filter{border:1px solid var(--line);background:#fff;padding:7px 11px;border-radius:20px;font-size:9px;color:var(--muted)}
-.filter.active{background:var(--mint);color:var(--forest);border-color:#cbded0}
+.view-subtitle{font-size:12px;color:var(--muted);margin:0 0 20px}
 .checklist-group{margin:17px 0}
-.checklist-group h3{font-size:12px;color:var(--forest);margin:0 0 8px}
-.check-row{display:flex;gap:11px;align-items:flex-start;background:#fff;border:1px solid var(--line);border-radius:9px;padding:12px;margin:8px 0;font-size:10px}
+.checklist-group h3{font-size:13px;color:var(--forest);margin:0 0 8px}
+.check-row{display:flex;gap:11px;align-items:flex-start;background:#fff;border:1px solid var(--line);border-radius:9px;padding:12px;margin:8px 0;font-size:11px;cursor:pointer}
 .check-row input{accent-color:var(--green);width:15px;height:15px;margin-top:2px;flex-shrink:0}
-.check-row strong{display:block;font-size:10px}
-.check-row small{display:block;font-size:9px;color:var(--muted);margin-top:2px}
+.check-row strong{display:block;font-size:11px}
+.check-row small{display:block;font-size:10px;color:var(--muted);margin-top:2px}
 .check-row:has(input:checked){background:#f1f7f2}
 .check-row:has(input:checked) strong{text-decoration:line-through;color:#87958b}
 .stage-card{background:#fff;border:1px solid var(--line);border-radius:12px;padding:17px;margin:12px 0}
 .stage-card-head{display:flex;justify-content:space-between;align-items:center;gap:10px}
-.stage-card h3{font-size:13px;margin:5px 0;color:var(--forest)}
-.stage-card p{font-size:10px;color:var(--muted);margin:0}
+.stage-card h3{font-size:14px;margin:5px 0;color:var(--forest)}
+.stage-card p{font-size:11px;color:var(--muted);margin:0}
 .stage-badge{font-size:9px;background:var(--mint);color:var(--forest);padding:5px 9px;border-radius:20px;font-weight:700}
-.pathway-task{display:flex;align-items:center;gap:10px;padding:11px 0;border-bottom:1px solid #edf0ed;font-size:10px}
+.pathway-task{display:flex;align-items:center;gap:10px;padding:11px 0;border-bottom:1px solid #edf0ed;font-size:11px}
 .pathway-task:last-child{border:0}
 .pathway-task span{color:var(--green);font-weight:800}
 .resource-grid{display:grid;grid-template-columns:1fr 1fr;gap:10px}
 .resource-card{background:#fff;border:1px solid var(--line);border-radius:11px;padding:14px}
 .resource-card .task-icon{margin-bottom:10px}
-.resource-card strong{font-size:11px;display:block}
-.resource-card p{font-size:9px;color:var(--muted);margin:5px 0 11px}
-.resource-card button{font-size:9px}
-.resource-detail{display:none;background:#f1f6f1;border:1px solid #dce9df;border-radius:10px;padding:13px;margin-top:12px}
+.resource-card strong{font-size:12px;display:block}
+.resource-card p{font-size:10px;color:var(--muted);margin:5px 0 11px}
+.resource-card button{font-size:10px}
+.resource-detail{display:none;background:#f1f6f1;border:1px solid #cbded0;border-radius:10px;padding:15px;margin-top:14px}
 .resource-detail.show{display:block}
-.resource-detail strong{font-size:11px;color:var(--forest)}
-.resource-detail p{font-size:10px;color:var(--muted);margin:5px 0 0}
+.resource-detail strong{font-size:13px;color:var(--forest);display:block}
+.resource-detail p{font-size:11px;color:var(--ink);margin:6px 0 0}
 .faq-item{background:#fff;border:1px solid var(--line);border-radius:10px;margin:9px 0;overflow:hidden}
-.faq-question{width:100%;text-align:left;border:0;background:#fff;padding:14px;font-size:10px;font-weight:700;color:var(--forest);display:flex;justify-content:space-between;gap:10px}
-.faq-answer{display:none;padding:0 14px 14px;font-size:10px;color:var(--muted)}
+.faq-question{width:100%;text-align:left;border:0;background:#fff;padding:14px;font-size:12px;font-weight:700;color:var(--forest);display:flex;justify-content:space-between;gap:10px}
+.faq-answer{display:none;padding:0 14px 14px;font-size:11px;color:var(--muted)}
 .faq-item.open .faq-answer{display:block}
-.notice{font-size:10px;color:var(--muted);margin-top:15px;padding:12px;background:#f0f3f0;border-radius:9px}
+.mgr-banner{background:var(--gold-light);border:1px solid #ebd7b0;border-radius:12px;padding:16px;margin-bottom:14px}
+.mgr-banner strong{font-size:13px;color:#664d1d;display:block}
+.mgr-banner p{font-size:11px;color:#786133;margin:4px 0 0}
+.notice{font-size:11px;color:var(--muted);margin-top:15px;padding:12px;background:#f0f3f0;border-radius:9px}
 .callout{padding:17px;background:var(--mint);border-radius:12px;margin-top:16px}
 .callout strong{color:var(--forest);font-size:12px}
 .callout p{font-size:11px;color:var(--muted);margin:5px 0 0}
 .evaluation{display:grid;grid-template-columns:repeat(3,1fr);gap:14px;margin-top:23px}
 .eval-card{border-top:3px solid var(--green);background:#fff;padding:17px;border-radius:0 0 11px 11px}
-.eval-card strong{font-size:12px}
-.eval-card p{font-size:11px;color:var(--muted);margin:7px 0 0}
+.eval-card strong{font-size:13px}
+.eval-card p{font-size:12px;color:var(--muted);margin:7px 0 0}
 .reflection{background:var(--forest);color:#fff;padding:33px;border-radius:17px;margin-top:26px}
 .reflection h3{font-size:19px;margin:0 0 10px}
 .reflection p{font-size:13px;color:#d8e6dc;max-width:790px;margin:0}
-.footer{padding:35px 0;text-align:center;color:#87928a;font-size:10px}
+.footer{padding:35px 0;text-align:center;color:#87928a;font-size:11px}
 @media(max-width:850px){
  .topbar nav{display:none}
- .cards,.evaluation{grid-template-columns:1fr}
+ .cards,.evaluation,.compare-grid{grid-template-columns:1fr}
  .grid-2,.objectives{grid-template-columns:1fr}
  .app{grid-template-columns:1fr}
  .sidebar{display:none}
+ .mobile-nav{display:flex}
  .dashboard-grid{grid-template-columns:1fr}
  .prototype-intro{display:block}
 }
@@ -181,8 +206,8 @@ a{text-decoration:none;color:inherit}
  .container{padding:0 17px}
  .hero{padding:48px 0 38px}
  .project-meta{grid-template-columns:1fr 1fr}
- .app-main{padding:13px}
- .demo-shell{padding:7px}
+ .app-main{padding:15px}
+ .demo-shell{padding:9px}
  .resource-grid{grid-template-columns:1fr}
  .welcome-banner{align-items:flex-start}
  .welcome-art{width:45px;height:45px;font-size:21px}
@@ -193,7 +218,7 @@ a{text-decoration:none;color:inherit}
 <body>
 <header class="topbar">
  <a class="brand" href="index.html">RATHESA KODEESWARAN</a>
- <nav>
+ <nav aria-label="Primary navigation">
   <a href="index.html#work">Projects</a>
   <a href="index.html#about">About</a>
   <a href="index.html#contact">Contact</a>
@@ -215,7 +240,7 @@ a{text-decoration:none;color:inherit}
   </div>
   <div class="project-meta">
    <div><div class="meta-label">Project type</div><div class="meta-value">Independent concept</div></div>
-   <div><div class="meta-label">Audience</div><div class="meta-value">New employees</div></div>
+   <div><div class="meta-label">Audience</div><div class="meta-value">New employees &amp; managers</div></div>
    <div><div class="meta-label">Focus</div><div class="meta-value">First 30 days</div></div>
    <div><div class="meta-label">Tools</div><div class="meta-value">HTML · CSS · JavaScript · Figma</div></div>
   </div>
@@ -231,6 +256,28 @@ a{text-decoration:none;color:inherit}
    <strong>The design problem</strong>
    <p>How might we create a more organized onboarding experience that helps new employees understand what to do, where to find information, and how to progress through their first month?</p>
   </div>
+
+  <div class="compare-grid">
+   <div class="compare-card before">
+    <span class="compare-tag">Before · Fragmented new-hire experience</span>
+    <h3>Scattered links and unclear pacing</h3>
+    <ul>
+     <li>Policies, IT setup steps, and mandatory courses live across separate emails and folders.</li>
+     <li>New hires struggle to tell what is urgent in Week 1 versus later in Month 1.</li>
+     <li>Managers lack a lightweight view of completed milestones ahead of 1:1 check-ins.</li>
+    </ul>
+   </div>
+   <div class="compare-card after">
+    <span class="compare-tag">After · FirstSteps onboarding hub</span>
+    <h3>Staged milestones and point-of-need support</h3>
+    <ul>
+     <li>Tasks are chunked into Days 1–5, Days 6–15, and Days 16–30 with live progress tracking.</li>
+     <li>Core guides, contacts, and FAQs sit in one searchable reference space.</li>
+     <li>A shared manager view highlights progress and coaching prompts for weekly check-ins.</li>
+    </ul>
+   </div>
+  </div>
+
   <div class="grid-2">
    <div class="panel">
     <h3>Learner challenges</h3>
@@ -246,13 +293,13 @@ a{text-decoration:none;color:inherit}
 
 <section class="section white">
  <div class="container">
-  <div class="eyebrow">02 · Audience & objectives</div>
+  <div class="eyebrow">02 · Audience &amp; objectives</div>
   <h2 class="section-heading">Supporting employees as they settle into a new role</h2>
   <p class="lead">The concept is designed for employees joining an organization who need a clear introduction to workplace expectations, systems, people, and learning requirements.</p>
   <div class="cards">
    <div class="info-card"><div class="number">01</div><h3>New employees</h3><p>People joining an organization who need to understand their responsibilities, workplace culture, and first steps.</p></div>
    <div class="info-card"><div class="number">02</div><h3>Managers</h3><p>Managers who need a shared view of onboarding priorities, progress, and upcoming conversations.</p></div>
-   <div class="info-card"><div class="number">03</div><h3>HR and L&D teams</h3><p>Teams coordinating orientation, required learning, employee resources, and onboarding communications.</p></div>
+   <div class="info-card"><div class="number">03</div><h3>HR and L&amp;D teams</h3><p>Teams coordinating orientation, required learning, employee resources, and onboarding communications.</p></div>
   </div>
   <h3 style="margin:34px 0 0;color:var(--forest);font-size:16px">Experience objectives</h3>
   <div class="objectives">
@@ -289,38 +336,51 @@ a{text-decoration:none;color:inherit}
   <div class="prototype-intro">
    <div>
     <h2 class="section-heading">Explore the FirstSteps dashboard</h2>
-    <p>Try the sample employee experience. Complete onboarding tasks, explore the 30-day pathway, and open reference resources. The progress indicator updates as you complete checklist items.</p>
+    <p>Try the sample employee experience, switch to the manager check-in view, complete onboarding tasks, and open reference resources. Progress updates live across the workspace.</p>
    </div>
    <span class="pill">Interactive concept</span>
   </div>
 
   <div class="demo-shell">
    <div class="app">
-    <aside class="sidebar">
+    <aside class="sidebar" aria-label="FirstSteps workspace navigation">
      <div class="app-logo">first<span>steps</span></div>
      <div class="profile">
-      <div class="avatar">JD</div>
-      <div><strong>Jordan Davis</strong><small>New employee · Sample account</small></div>
+      <div class="avatar">ML</div>
+      <div><strong>Maya Lin</strong><small>New employee · Sample account</small></div>
      </div>
      <div class="nav-label">My onboarding</div>
-     <div class="nav-item active" data-view="overview">⌂ &nbsp; Overview</div>
-     <div class="nav-item" data-view="checklist">☑ &nbsp; My checklist</div>
-     <div class="nav-item" data-view="pathway">▤ &nbsp; Learning pathway</div>
-     <div class="nav-item" data-view="resources">▧ &nbsp; Resources</div>
-     <div class="nav-label">Support</div>
-     <div class="nav-item" data-view="faq">? &nbsp; Help & FAQs</div>
+     <button type="button" class="nav-item active" data-view="overview" aria-current="page">⌂ &nbsp; Overview</button>
+     <button type="button" class="nav-item" data-view="checklist">☑ &nbsp; My checklist</button>
+     <button type="button" class="nav-item" data-view="pathway">▤ &nbsp; Learning pathway</button>
+     <button type="button" class="nav-item" data-view="resources">▧ &nbsp; Resources</button>
+     <div class="nav-label">Support &amp; Alignment</div>
+     <button type="button" class="nav-item" data-view="manager-view">◈ &nbsp; Manager check-in view</button>
+     <button type="button" class="nav-item" data-view="faq">? &nbsp; Help &amp; FAQs</button>
     </aside>
 
     <main class="app-main">
+     <div class="mobile-nav" aria-label="Mobile workspace navigation">
+      <button type="button" class="active" data-view="overview">Overview</button>
+      <button type="button" data-view="checklist">Checklist</button>
+      <button type="button" data-view="pathway">Pathway</button>
+      <button type="button" data-view="resources">Resources</button>
+      <button type="button" data-view="manager-view">Manager view</button>
+      <button type="button" data-view="faq">Help &amp; FAQs</button>
+     </div>
+
      <div class="app-top">
       <strong>EMPLOYEE ONBOARDING</strong>
-      <small>Sample account · First 30 days</small>
+      <div class="role-switch" role="group" aria-label="Switch perspective">
+       <button type="button" class="active" id="btnEmployeeRole" onclick="goTo('overview')">Maya (New Hire)</button>
+       <button type="button" id="btnManagerRole" onclick="goTo('manager-view')">Manager View</button>
+      </div>
      </div>
 
      <!-- OVERVIEW -->
      <div class="page-view active" id="overview">
       <div class="welcome">
-       <h2>Welcome to the team, Jordan! 👋</h2>
+       <h2>Welcome to the team, Maya! 👋</h2>
        <p>Your first few weeks are about getting comfortable, building connections, and learning how things work.</p>
       </div>
 
@@ -348,40 +408,45 @@ a{text-decoration:none;color:inherit}
         <div class="task-row">
          <div class="task-icon">◈</div>
          <div><strong>Review your welcome information</strong><small>Start here · 10 minutes</small></div>
-         <button class="secondary-btn" onclick="goTo('checklist')">View</button>
+         <button type="button" class="secondary-btn" onclick="goTo('checklist')">View</button>
         </div>
         <div class="task-row">
          <div class="task-icon">▣</div>
          <div><strong>Complete workplace orientation</strong><small>Required learning · 30 minutes</small></div>
-         <button class="secondary-btn" onclick="goTo('pathway')">View</button>
+         <button type="button" class="secondary-btn" onclick="goTo('pathway')">View</button>
         </div>
         <div class="task-row">
          <div class="task-icon">◎</div>
          <div><strong>Schedule a manager check-in</strong><small>First week · 15 minutes</small></div>
-         <button class="secondary-btn" onclick="goTo('checklist')">View</button>
+         <button type="button" class="secondary-btn" onclick="goTo('checklist')">View</button>
         </div>
        </div>
        <div class="dash-card">
         <h3>Your first 30 days</h3>
         <div class="stage-list">
-         <div class="stage"><div class="stage-icon">01</div><div><strong>Get oriented</strong><small>Days 1–5</small></div><span class="stage-status">Start here</span></div>
-         <div class="stage"><div class="stage-icon">02</div><div><strong>Build understanding</strong><small>Days 6–15</small></div><span class="stage-status">Next</span></div>
-         <div class="stage"><div class="stage-icon">03</div><div><strong>Put learning into practice</strong><small>Days 16–30</small></div><span class="stage-status">Upcoming</span></div>
+         <div class="stage"><div class="stage-icon">01</div><div><strong>Get oriented</strong><small>Days 1–5</small></div><span class="stage-status" id="stage1-status">Start here</span></div>
+         <div class="stage"><div class="stage-icon">02</div><div><strong>Build understanding</strong><small>Days 6–15</small></div><span class="stage-status" id="stage2-status">Next</span></div>
+         <div class="stage"><div class="stage-icon">03</div><div><strong>Put learning into practice</strong><small>Days 16–30</small></div><span class="stage-status" id="stage3-status">Upcoming</span></div>
         </div>
-        <button class="secondary-btn" style="margin-top:12px" onclick="goTo('pathway')">Explore pathway →</button>
+        <button type="button" class="secondary-btn" style="margin-top:12px" onclick="goTo('pathway')">Explore pathway →</button>
        </div>
       </div>
 
       <div class="callout">
        <strong>Need a hand?</strong>
-       <p>Not sure where to start? Visit Help & FAQs for answers to common onboarding questions and guidance on who to contact.</p>
+       <p>Not sure where to start? Visit Help &amp; FAQs for answers to common onboarding questions and guidance on who to contact.</p>
       </div>
      </div>
 
      <!-- CHECKLIST -->
      <div class="page-view" id="checklist">
-      <h2 class="view-title">My onboarding checklist</h2>
-      <p class="view-subtitle">Work through your onboarding tasks at a manageable pace. Check off each activity as you complete it.</p>
+      <div style="display:flex;justify-content:space-between;align-items:flex-start;gap:12px;flex-wrap:wrap">
+       <div>
+        <h2 class="view-title">My onboarding checklist</h2>
+        <p class="view-subtitle">Work through your onboarding tasks at a manageable pace. Check off each activity as you complete it.</p>
+       </div>
+       <button type="button" class="secondary-btn" onclick="resetChecklist()">Reset checklist ↻</button>
+      </div>
 
       <div class="progress-card" style="margin-top:0">
        <div class="progress-head"><h3>Overall checklist progress</h3><span class="progress-number" id="checklist-percent">0%</span></div>
@@ -412,7 +477,7 @@ a{text-decoration:none;color:inherit}
        <label class="check-row"><input type="checkbox" class="task-check" data-stage="3"><span><strong>Identify further learning needs</strong><small>Consider skills and knowledge to develop next.</small></span></label>
        <label class="check-row"><input type="checkbox" class="task-check" data-stage="3"><span><strong>Complete your first-month reflection</strong><small>Reflect on your onboarding experience and goals.</small></span></label>
       </div>
-      <p id="completion-message" class="notice">Your progress updates as you complete tasks. This sample checklist can be reset by refreshing the page.</p>
+      <p id="completion-message" class="notice" role="status">Your progress updates automatically across both Maya's dashboard and the Manager Check-In view.</p>
      </div>
 
      <!-- PATHWAY -->
@@ -421,7 +486,7 @@ a{text-decoration:none;color:inherit}
       <p class="view-subtitle">A suggested sequence of activities to help you build knowledge and confidence throughout your first month.</p>
 
       <div class="stage-card">
-       <div class="stage-card-head"><span class="stage-badge">STAGE 01 · DAYS 1–5</span><span style="font-size:10px;color:var(--green)">Get oriented</span></div>
+       <div class="stage-card-head"><span class="stage-badge">STAGE 01 · DAYS 1–5</span><span style="font-size:10px;color:var(--green);font-weight:700">Get oriented</span></div>
        <h3>Understand your new environment</h3>
        <p>Focus on the organization, people, tools, and information you need to get started.</p>
        <div class="pathway-task"><span>✓</span> Welcome and organization overview</div>
@@ -431,7 +496,7 @@ a{text-decoration:none;color:inherit}
       </div>
 
       <div class="stage-card">
-       <div class="stage-card-head"><span class="stage-badge">STAGE 02 · DAYS 6–15</span><span style="font-size:10px;color:var(--green)">Build understanding</span></div>
+       <div class="stage-card-head"><span class="stage-badge">STAGE 02 · DAYS 6–15</span><span style="font-size:10px;color:var(--green);font-weight:700">Build understanding</span></div>
        <h3>Develop role-related knowledge</h3>
        <p>Learn how everyday work gets done and become familiar with important processes.</p>
        <div class="pathway-task"><span>✓</span> Mandatory training and learning modules</div>
@@ -441,7 +506,7 @@ a{text-decoration:none;color:inherit}
       </div>
 
       <div class="stage-card">
-       <div class="stage-card-head"><span class="stage-badge">STAGE 03 · DAYS 16–30</span><span style="font-size:10px;color:var(--green)">Put learning into practice</span></div>
+       <div class="stage-card-head"><span class="stage-badge">STAGE 03 · DAYS 16–30</span><span style="font-size:10px;color:var(--green);font-weight:700">Put learning into practice</span></div>
        <h3>Apply what you have learned</h3>
        <p>Begin using your knowledge in everyday work, with guidance and opportunities for feedback.</p>
        <div class="pathway-task"><span>✓</span> Supervised practical activity</div>
@@ -459,56 +524,97 @@ a{text-decoration:none;color:inherit}
      <!-- RESOURCES -->
      <div class="page-view" id="resources">
       <h2 class="view-title">Employee resources</h2>
-      <p class="view-subtitle">Find helpful information and reference materials in one place.</p>
+      <p class="view-subtitle">Find helpful information and reference materials in one place. Select any card to preview sample guidance.</p>
       <div class="resource-grid">
-       <div class="resource-card"><div class="task-icon">◈</div><strong>Employee handbook</strong><p>Workplace expectations, policies, and employee information.</p><button class="secondary-btn" onclick="showResource('handbook')">View details</button></div>
-       <div class="resource-card"><div class="task-icon">▣</div><strong>Systems and technology</strong><p>Guidance for accessing workplace tools and accounts.</p><button class="secondary-btn" onclick="showResource('systems')">View details</button></div>
-       <div class="resource-card"><div class="task-icon">◎</div><strong>People and contacts</strong><p>Find out who to contact for different types of support.</p><button class="secondary-btn" onclick="showResource('contacts')">View details</button></div>
-       <div class="resource-card"><div class="task-icon">▤</div><strong>Learning and development</strong><p>Training requirements and professional development resources.</p><button class="secondary-btn" onclick="showResource('learning')">View details</button></div>
-       <div class="resource-card"><div class="task-icon">◇</div><strong>Workplace procedures</strong><p>Reference information for common workplace processes.</p><button class="secondary-btn" onclick="showResource('procedures')">View details</button></div>
-       <div class="resource-card"><div class="task-icon">✦</div><strong>First-month guide</strong><p>Questions to consider and topics to discuss with your manager.</p><button class="secondary-btn" onclick="showResource('guide')">View details</button></div>
+       <div class="resource-card"><div class="task-icon">◈</div><strong>Employee handbook</strong><p>Workplace expectations, policies, and employee information.</p><button type="button" class="secondary-btn" onclick="showResource('handbook')">View details</button></div>
+       <div class="resource-card"><div class="task-icon">▣</div><strong>Systems and technology</strong><p>Guidance for accessing workplace tools and accounts.</p><button type="button" class="secondary-btn" onclick="showResource('systems')">View details</button></div>
+       <div class="resource-card"><div class="task-icon">◎</div><strong>People and contacts</strong><p>Find out who to contact for different types of support.</p><button type="button" class="secondary-btn" onclick="showResource('contacts')">View details</button></div>
+       <div class="resource-card"><div class="task-icon">▤</div><strong>Learning and development</strong><p>Training requirements and professional development resources.</p><button type="button" class="secondary-btn" onclick="showResource('learning')">View details</button></div>
+       <div class="resource-card"><div class="task-icon">◇</div><strong>Workplace procedures</strong><p>Reference information for common workplace processes.</p><button type="button" class="secondary-btn" onclick="showResource('procedures')">View details</button></div>
+       <div class="resource-card"><div class="task-icon">✦</div><strong>First-month guide</strong><p>Questions to consider and topics to discuss with your manager.</p><button type="button" class="secondary-btn" onclick="showResource('guide')">View details</button></div>
       </div>
-      <div class="resource-detail" id="resource-detail">
+      <div class="resource-detail" id="resource-detail" role="region" aria-live="polite">
        <strong id="resource-title"></strong>
        <p id="resource-copy"></p>
       </div>
       <p class="notice">These are sample resource categories. In a production onboarding platform, each item would link to approved internal documents, systems, and contacts.</p>
      </div>
 
-     <!-- FAQ -->
+     <!-- MANAGER CHECK-IN VIEW -->
+     <div class="page-view" id="manager-view">
+      <h2 class="view-title">Manager check-in view</h2>
+      <p class="view-subtitle">A shared snapshot so managers can support Maya's onboarding without micromanaging.</p>
+
+      <div class="mgr-banner">
+       <strong>Shared visibility · Maya Lin (First 30 days)</strong>
+       <p id="mgr-status-summary">Maya has completed 0 of 12 onboarding tasks (0%). Use the prompts below to guide your next 1:1 check-in.</p>
+      </div>
+
+      <div class="dashboard-grid">
+       <div class="dash-card">
+        <h3>Milestone status</h3>
+        <div class="stage-list">
+         <div class="stage"><div class="stage-icon">01</div><div><strong>Days 1–5 · Orientation &amp; setup</strong><small id="mgr-s1-count">0 of 4 complete</small></div></div>
+         <div class="stage"><div class="stage-icon">02</div><div><strong>Days 6–15 · Role &amp; workflows</strong><small id="mgr-s2-count">0 of 4 complete</small></div></div>
+         <div class="stage"><div class="stage-icon">03</div><div><strong>Days 16–30 · Practice &amp; feedback</strong><small id="mgr-s3-count">0 of 4 complete</small></div></div>
+        </div>
+       </div>
+       <div class="dash-card">
+        <h3>Suggested 1:1 discussion prompts</h3>
+        <div class="task-row">
+         <div class="task-icon">1</div>
+         <div><strong>Remove early blockers</strong><small>"Do you have access to every tool, channel, and shared folder you need?"</small></div>
+        </div>
+        <div class="task-row">
+         <div class="task-icon">2</div>
+         <div><strong>Clarify Week 2 priorities</strong><small>"Which team process or workflow would be most helpful to walk through together?"</small></div>
+        </div>
+        <div class="task-row">
+         <div class="task-icon">3</div>
+         <div><strong>Plan Day-30 reflection</strong><small>"What has felt clearest so far, and where would extra support help?"</small></div>
+        </div>
+       </div>
+      </div>
+     </div>
+
+     <!-- HELP & FAQS -->
      <div class="page-view" id="faq">
-      <h2 class="view-title">Help & frequently asked questions</h2>
+      <h2 class="view-title">Help &amp; frequently asked questions</h2>
       <p class="view-subtitle">Quick answers to common questions during your first few weeks.</p>
-      <div class="faq-item">
-       <button class="faq-question" onclick="toggleFaq(this)">Where should I start? <span>＋</span></button>
+
+      <div class="faq-item open">
+       <button type="button" class="faq-question" onclick="toggleFaq(this)"><span>Where should I start?</span><span>−</span></button>
        <div class="faq-answer">Begin with your welcome information and the first-stage checklist. Your manager or onboarding contact can help clarify which activities are most important for your role.</div>
       </div>
       <div class="faq-item">
-       <button class="faq-question" onclick="toggleFaq(this)">What if I cannot access a workplace system? <span>＋</span></button>
+       <button type="button" class="faq-question" onclick="toggleFaq(this)"><span>What if I cannot access a workplace system?</span><span>＋</span></button>
        <div class="faq-answer">Contact your designated IT support team or onboarding contact. Do not share passwords or sensitive account information when requesting help.</div>
       </div>
       <div class="faq-item">
-       <button class="faq-question" onclick="toggleFaq(this)">Do I need to complete every activity in the same order? <span>＋</span></button>
+       <button type="button" class="faq-question" onclick="toggleFaq(this)"><span>Do I need to complete every activity in the same order?</span><span>＋</span></button>
        <div class="faq-answer">The pathway provides a suggested sequence. Your manager or onboarding coordinator can confirm which activities are mandatory and whether the order needs to change for your role.</div>
       </div>
       <div class="faq-item">
-       <button class="faq-question" onclick="toggleFaq(this)">Who should I contact if I have questions about my role? <span>＋</span></button>
+       <button type="button" class="faq-question" onclick="toggleFaq(this)"><span>Who should I contact if I have questions about my role?</span><span>＋</span></button>
        <div class="faq-answer">Your manager is a good starting point for role expectations, team priorities, and work-related questions. Your onboarding contact can help direct you to other resources.</div>
       </div>
       <div class="faq-item">
-       <button class="faq-question" onclick="toggleFaq(this)">What happens after my first 30 days? <span>＋</span></button>
+       <button type="button" class="faq-question" onclick="toggleFaq(this)"><span>What happens after my first 30 days?</span><span>＋</span></button>
        <div class="faq-answer">Onboarding continues beyond the first month. You and your manager can identify further learning needs, set development goals, and plan additional support.</div>
       </div>
+
       <div class="callout">
        <strong>Still need help?</strong>
        <p>Contact your manager or designated onboarding coordinator for guidance specific to your role and organization.</p>
       </div>
      </div>
 
+     <div class="notice">
+      Prototype note: This is an independent design concept with sample employee information and placeholder resources. It is not connected to a real HR system, employee account, or organizational LMS.
+     </div>
     </main>
    </div>
   </div>
-  <p class="notice">Prototype note: This is an independent design concept with sample employee information and placeholder resources. It is not connected to a real HR system, employee account, or organizational LMS.</p>
  </div>
 </section>
 
@@ -520,15 +626,11 @@ a{text-decoration:none;color:inherit}
   <div class="evaluation">
    <div class="eval-card"><strong>Task completion</strong><p>Can new employees locate key resources, understand their priorities, and complete onboarding activities?</p></div>
    <div class="eval-card"><strong>Confidence and clarity</strong><p>Do employees understand what is expected of them and where to get help when they need it?</p></div>
-   <div class="eval-card"><strong>Onboarding coordination</strong><p>Can managers and HR/L&D teams use the structure to communicate expectations and identify outstanding activities?</p></div>
+   <div class="eval-card"><strong>Onboarding coordination</strong><p>Can managers and HR/L&amp;D teams use the structure to communicate expectations and identify outstanding activities?</p></div>
   </div>
- </div>
-</section>
 
-<section class="section white">
- <div class="container">
-  <div class="eyebrow">06 · Reflection</div>
   <div class="reflection">
+   <div class="eyebrow" style="color:#b5d6be;margin-bottom:8px">06 · Reflection</div>
    <h3>Good onboarding is more than a list of tasks.</h3>
    <p>FirstSteps explores how user-centred design and adult learning principles can help make the transition into a new role more manageable. By organizing information into stages, connecting learning to practical activities, and making resources easier to access, the experience aims to give employees a clearer sense of direction. The platform supports onboarding, but it does not replace the relationships, conversations, and guidance that help new employees feel part of a team.</p>
   </div>
@@ -536,91 +638,117 @@ a{text-decoration:none;color:inherit}
 </section>
 
 <footer class="footer">
- <div class="container">Rathesa Kodeeswaran · Learning Experience Design Portfolio · 2026</div>
+ Rathesa Kodeeswaran · Learning Experience Design Portfolio · 2026
 </footer>
 
 <script>
-/* NAVIGATION */
-function goTo(view){
- document.querySelectorAll(".page-view").forEach(el=>el.classList.remove("active"));
- document.querySelectorAll(".nav-item").forEach(el=>el.classList.remove("active"));
- const target=document.getElementById(view);
- if(target)target.classList.add("active");
- const nav=document.querySelector('.nav-item[data-view="'+view+'"]');
- if(nav)nav.classList.add("active");
-}
-document.querySelectorAll(".nav-item").forEach(item=>{
- item.addEventListener("click",()=>goTo(item.dataset.view));
-});
-
-/* CHECKLIST AND PROGRESS */
-const taskChecks=[...document.querySelectorAll(".task-check")];
-
-function updateProgress(){
- const completed=taskChecks.filter(item=>item.checked).length;
- const total=taskChecks.length;
- const percent=Math.round((completed/total)*100);
-
- document.getElementById("progress-percent").textContent=percent+"%";
- document.getElementById("progress-bar").style.width=percent+"%";
- document.getElementById("progress-count").textContent=completed+" of "+total+" tasks completed";
-
- document.getElementById("checklist-percent").textContent=percent+"%";
- document.getElementById("checklist-bar").style.width=percent+"%";
- document.getElementById("checklist-count").textContent=completed+" of "+total+" tasks completed";
-
- const message=document.getElementById("completion-message");
- if(completed===total){
-  message.textContent="Congratulations! You have completed all 12 sample onboarding tasks. Consider reviewing your first-month progress with your manager.";
- }else if(completed===0){
-  message.textContent="Your progress updates as you complete tasks. Start with the activities in the first stage.";
- }else{
-  message.textContent="You have completed "+completed+" of "+total+" activities. Keep going at a manageable pace.";
- }
-}
-taskChecks.forEach(item=>item.addEventListener("change",updateProgress));
-
-/* RESOURCE DETAILS */
-const resources={
- handbook:{
-  title:"Employee handbook",
-  copy:"A central reference for workplace policies, employee expectations, organizational values, benefits information, and important procedures."
+const resources = {
+ handbook: {
+  title: 'Employee handbook · Key highlights',
+  copy: 'Covers working hours, hybrid/remote work guidelines, time-off requests, code of conduct, and where to locate HR policies.'
  },
- systems:{
-  title:"Systems and technology",
-  copy:"A practical guide to account access, workplace applications, communication tools, system support, and safe technology practices."
+ systems: {
+  title: 'Systems and technology · Quick setup',
+  copy: 'Step-by-step setup for single sign-on (SSO), password manager activation, team messaging channels, and IT helpdesk contact hours.'
  },
- contacts:{
-  title:"People and contacts",
-  copy:"A directory of key contacts, including your manager, HR support, IT help desk, onboarding coordinator, and relevant team members."
+ contacts: {
+  title: 'People and contacts · Who to reach out to',
+  copy: 'Lists your direct manager (role priorities), onboarding buddy (day-to-day questions), IT support (access issues), and People/HR partner (benefits & policies).'
  },
- learning:{
-  title:"Learning and development",
-  copy:"Information about mandatory training, available courses, learning pathways, professional development, and how to access the organization's LMS."
+ learning: {
+  title: 'Learning and development · First-month modules',
+  copy: 'Includes mandatory Workplace Cybersecurity and Inclusive Workplace modules (due by Day 15) plus optional role-specific skill pathways.'
  },
- procedures:{
-  title:"Workplace procedures",
-  copy:"Reference guides for common role-related processes, responsibilities, approval steps, and everyday tasks."
+ procedures: {
+  title: 'Workplace procedures · Everyday workflows',
+  copy: 'Quick reference for meeting norms, shared document naming conventions, expense submissions, and escalation contacts.'
  },
- guide:{
-  title:"First-month guide",
-  copy:"Suggested questions and reflection prompts for conversations with your manager, including priorities, feedback, challenges, and future learning goals."
+ guide: {
+  title: 'First-month guide · Manager 1:1 prep',
+  copy: 'Three questions for your weekly check-in: (1) What is my top priority this week? (2) Who should I shadow or meet next? (3) How are we measuring early progress?'
  }
 };
 
-function showResource(id){
- const item=resources[id];
- if(!item)return;
- document.getElementById("resource-title").textContent=item.title;
- document.getElementById("resource-copy").textContent=item.copy;
- document.getElementById("resource-detail").classList.add("show");
+function goTo(viewId){
+ document.querySelectorAll('.page-view').forEach(v => v.classList.remove('active'));
+ const target = document.getElementById(viewId);
+ if (target) target.classList.add('active');
+
+ document.querySelectorAll('.nav-item, .mobile-nav button').forEach(btn => {
+  const match = btn.dataset.view === viewId;
+  btn.classList.toggle('active', match);
+  if (match) btn.setAttribute('aria-current', 'page');
+  else btn.removeAttribute('aria-current');
+ });
+
+ const isMgr = viewId === 'manager-view';
+ document.getElementById('btnManagerRole').classList.toggle('active', isMgr);
+ document.getElementById('btnEmployeeRole').classList.toggle('active', !isMgr);
 }
 
-/* FAQ */
-function toggleFaq(button){
- const item=button.parentElement;
- const isOpen=item.classList.toggle("open");
- button.querySelector("span").textContent=isOpen?"−":"＋";
+document.querySelectorAll('.nav-item, .mobile-nav button').forEach(btn => {
+ btn.addEventListener('click', () => goTo(btn.dataset.view));
+});
+
+function updateProgress(){
+ const checks = Array.from(document.querySelectorAll('.task-check'));
+ const total = checks.length;
+ const done = checks.filter(c => c.checked).length;
+ const pct = Math.round((done / total) * 100);
+
+ document.getElementById('progress-percent').textContent = pct + '%';
+ document.getElementById('progress-bar').style.width = pct + '%';
+ document.getElementById('progress-count').textContent = done + ' of ' + total + ' tasks completed';
+
+ document.getElementById('checklist-percent').textContent = pct + '%';
+ document.getElementById('checklist-bar').style.width = pct + '%';
+ document.getElementById('checklist-count').textContent = done + ' of ' + total + ' tasks completed';
+
+ [1, 2, 3].forEach(stage => {
+  const stageChecks = checks.filter(c => Number(c.dataset.stage) === stage);
+  const stageDone = stageChecks.filter(c => c.checked).length;
+  const statusEl = document.getElementById('stage' + stage + '-status');
+  const mgrEl = document.getElementById('mgr-s' + stage + '-count');
+  if (mgrEl) mgrEl.textContent = stageDone + ' of ' + stageChecks.length + ' complete';
+  if (statusEl) {
+   if (stageDone === stageChecks.length) statusEl.textContent = 'Complete ✓';
+   else if (stageDone > 0) statusEl.textContent = stageDone + '/' + stageChecks.length + ' done';
+   else statusEl.textContent = stage === 1 ? 'Start here' : (stage === 2 ? 'Next' : 'Upcoming');
+  }
+ });
+
+ document.getElementById('mgr-status-summary').textContent =
+  'Maya has completed ' + done + ' of ' + total + ' onboarding tasks (' + pct + '%). Use the prompts below to guide your next 1:1 check-in.';
+
+ const msg = document.getElementById('completion-message');
+ if (done === total) {
+  msg.textContent = 'All 12 first-month tasks completed! Switch to Manager View to see how shared milestone progress appears.';
+ } else {
+  msg.textContent = 'Progress updated (' + done + ' of ' + total + ' complete). Changes sync automatically with Maya\'s overview and Manager View.';
+ }
+}
+
+document.querySelectorAll('.task-check').forEach(cb => {
+ cb.addEventListener('change', updateProgress);
+});
+
+function resetChecklist(){
+ document.querySelectorAll('.task-check').forEach(cb => { cb.checked = false; });
+ updateProgress();
+}
+
+function showResource(key){
+ const item = resources[key];
+ if (!item) return;
+ document.getElementById('resource-title').textContent = item.title;
+ document.getElementById('resource-copy').textContent = item.copy;
+ document.getElementById('resource-detail').classList.add('show');
+}
+
+function toggleFaq(btn){
+ const item = btn.parentElement;
+ const isOpen = item.classList.toggle('open');
+ btn.querySelector('span:last-child').textContent = isOpen ? '−' : '＋';
 }
 </script>
 </body>
