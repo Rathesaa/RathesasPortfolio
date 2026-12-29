@@ -1,4 +1,3 @@
-
 <!DOCTYPE html>
 <html lang="en">
 <head>
@@ -6,6 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <meta name="theme-color" content="#f5f7fa">
 <title>LearnFlow | Adaptive Learning Experience</title>
+<meta name="description" content="An adaptive learning management system concept exploring learner-controlled preferences, multi-modal instruction, and transparent recommendations.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
@@ -26,16 +26,21 @@
  --radius:16px;
 }
 *{box-sizing:border-box}
-html{scroll-behavior:smooth}
+html{scroll-behavior:smooth;scroll-padding-top:80px}
 body{margin:0;background:var(--canvas);color:var(--ink);font-family:"DM Sans",sans-serif;line-height:1.6}
 h1,h2,h3,h4{font-family:"Manrope",sans-serif;line-height:1.25}
-button,input{font:inherit}
+button,input,select{font:inherit}
 button{cursor:pointer}
-.topbar{background:#fff;border-bottom:1px solid var(--line);padding:18px 6%;display:flex;justify-content:space-between;align-items:center}
+button:focus-visible,a:focus-visible,input:focus-visible,select:focus-visible{
+ outline:3px solid var(--blue);
+ outline-offset:3px;
+}
+.topbar{background:#fff;border-bottom:1px solid var(--line);padding:18px 6%;display:flex;justify-content:space-between;align-items:center;position:sticky;top:0;z-index:20}
 .brand{font-family:Manrope;font-weight:800;letter-spacing:-.5px;color:var(--navy);text-decoration:none}
 .topbar nav{display:flex;gap:26px;font-size:13px;color:var(--muted)}
-.topbar nav a,.back{text-decoration:none}
-.back{font-size:13px;color:var(--muted)}
+.topbar nav a,.back{text-decoration:none;color:var(--muted);font-weight:600}
+.topbar nav a:hover,.back:hover{color:var(--blue)}
+.back{font-size:13px}
 .container{max-width:1160px;margin:auto;padding:0 28px}
 .hero{padding:74px 0 58px;background:#fff}
 .eyebrow{font-size:11px;font-weight:700;letter-spacing:2px;text-transform:uppercase;color:var(--blue)}
@@ -54,6 +59,15 @@ button{cursor:pointer}
 .panel{background:#fff;border:1px solid var(--line);border-radius:var(--radius);padding:24px}
 .panel h3{font-size:16px;margin:0 0 10px;color:var(--navy)}
 .panel p{font-size:13px;color:var(--muted);margin:0}
+.compare-grid{display:grid;grid-template-columns:1fr 1fr;gap:18px;margin-top:22px}
+.compare-card{background:#fff;border:1px solid var(--line);border-radius:14px;padding:22px}
+.compare-card.before{border-top:4px solid #b8c2cf}
+.compare-card.after{border-top:4px solid var(--teal);background:#fbfefd}
+.compare-tag{display:inline-block;font-size:10px;font-weight:800;text-transform:uppercase;letter-spacing:1px;padding:4px 9px;border-radius:20px;margin-bottom:10px}
+.compare-card.before .compare-tag{background:#eef1f5;color:#5c6978}
+.compare-card.after .compare-tag{background:var(--teal-light);color:var(--teal)}
+.compare-card ul{margin:8px 0 0;padding-left:18px;font-size:13px;color:var(--muted)}
+.compare-card li{margin-bottom:6px}
 .problem{background:#f0f4fa;border-left:4px solid var(--blue);padding:23px 26px;border-radius:0 13px 13px 0;margin-top:26px}
 .problem strong{display:block;color:var(--navy);margin-bottom:6px}
 .problem p{margin:0;color:#58687c;font-size:13px}
@@ -73,7 +87,7 @@ button{cursor:pointer}
 .prototype-intro{display:flex;justify-content:space-between;gap:20px;align-items:end;margin-bottom:23px}
 .prototype-intro p{max-width:690px;color:var(--muted);font-size:13px}
 .demo-shell{background:#eaf0f7;border-radius:20px;padding:20px;box-shadow:0 18px 50px rgba(25,45,75,.07)}
-.app{background:#fff;border:1px solid #e3e8ef;border-radius:14px;overflow:hidden;min-height:680px;display:grid;grid-template-columns:205px 1fr}
+.app{background:#fff;border:1px solid #e3e8ef;border-radius:14px;overflow:hidden;min-height:680px;display:grid;grid-template-columns:215px 1fr}
 .sidebar{background:#172d49;color:#fff;padding:23px 15px}
 .app-logo{font-family:Manrope;font-size:19px;font-weight:800;padding:0 10px 22px}
 .app-logo span{color:#83c5bb}
@@ -82,110 +96,111 @@ button{cursor:pointer}
 .profile small{display:block;color:#aebdd0;font-size:10px}
 .profile strong{font-size:11px}
 .nav-label{font-size:9px;text-transform:uppercase;letter-spacing:1.4px;color:#9aacc2;padding:12px 10px 7px}
-.nav-item{padding:10px;border-radius:8px;color:#d3deeb;font-size:11px;margin:3px 0;cursor:pointer;display:flex;gap:9px;align-items:center}
+.nav-item{width:100%;text-align:left;border:0;background:transparent;padding:10px;border-radius:8px;color:#d3deeb;font-size:11px;margin:3px 0;display:flex;gap:9px;align-items:center;font-weight:600}
 .nav-item.active,.nav-item:hover{background:#2a4565;color:#fff}
+.mobile-nav{display:none;gap:6px;flex-wrap:wrap;margin-bottom:16px}
+.mobile-nav button{border:1px solid var(--line);background:#fff;border-radius:20px;padding:6px 11px;font-size:11px;font-weight:700;color:var(--muted)}
+.mobile-nav button.active{background:var(--navy);color:#fff;border-color:var(--navy)}
 .app-main{padding:25px;background:#f8fafc;min-width:0}
 .app-top{display:flex;justify-content:space-between;align-items:center;margin-bottom:22px;gap:12px}
 .app-top small{color:#8491a1;font-size:10px}
 .app-top strong{font-size:11px}
 .welcome h2{font-size:22px;color:var(--navy);margin:0 0 5px}
-.welcome p{font-size:11px;color:var(--muted);margin:0}
+.welcome p{font-size:12px;color:var(--muted);margin:0}
 .dashboard-grid{display:grid;grid-template-columns:1.5fr 1fr;gap:13px;margin-top:20px}
 .dash-card{background:#fff;border:1px solid var(--line);border-radius:12px;padding:17px;min-width:0}
-.dash-card h3{font-size:12px;color:var(--navy);margin:0 0 12px}
+.dash-card h3{font-size:13px;color:var(--navy);margin:0 0 12px}
 .continue-card{background:#edf3fc;border:1px solid #dce7f7}
 .course-tag{font-size:9px;color:#426cba;font-weight:800;text-transform:uppercase;letter-spacing:1px}
 .continue-card h3{font-size:16px;margin:8px 0 5px}
-.continue-card p{font-size:10px;color:#64758a;margin:0 0 13px}
+.continue-card p{font-size:11px;color:#64758a;margin:0 0 13px}
 .progress-track{height:7px;background:#dbe3ee;border-radius:10px;overflow:hidden}
 .progress-fill{height:100%;background:var(--blue);border-radius:10px;transition:width .3s}
 .progress-label{display:flex;justify-content:space-between;font-size:10px;color:#68788c;margin:7px 0 13px}
-.primary-btn,.secondary-btn{border:0;border-radius:8px;padding:9px 13px;font-weight:700;font-size:10px}
+.primary-btn,.secondary-btn{border:0;border-radius:8px;padding:9px 13px;font-weight:700;font-size:11px}
 .primary-btn{background:var(--blue);color:#fff}
 .primary-btn:hover{background:#315899}
 .secondary-btn{background:#edf1f6;color:#42556d}
+.secondary-btn:hover{background:#e1e7ef}
 .stat-grid{display:grid;grid-template-columns:1fr 1fr;gap:8px}
 .stat{background:#f7f9fc;border-radius:9px;padding:11px}
 .stat strong{font-family:Manrope;font-size:20px;color:var(--navy);display:block}
-.stat span{font-size:9px;color:var(--muted)}
+.stat span{font-size:10px;color:var(--muted)}
 .course-row{display:flex;gap:10px;align-items:center;padding:11px 0;border-bottom:1px solid #edf0f4}
 .course-row:last-child{border:0}
 .course-art{width:40px;height:40px;border-radius:10px;display:grid;place-items:center;font-size:17px;flex-shrink:0}
 .art-blue{background:#e8effb}.art-green{background:#e8f4ee}.art-gold{background:#fbf1df}
-.course-row strong{font-size:10px;display:block}
-.course-row small{font-size:9px;color:var(--muted)}
+.course-row strong{font-size:12px;display:block}
+.course-row small{font-size:10px;color:var(--muted)}
 .course-row button{margin-left:auto;white-space:nowrap}
 .recommendation{background:#f0f7f5;border:1px solid #dcece7}
-.recommendation p{font-size:10px;color:#5e746e;margin:0 0 11px}
+.recommendation p{font-size:11px;color:#5e746e;margin:0 0 11px}
+.why-badge{display:inline-block;background:#e1f0ec;color:#246359;font-size:10px;font-weight:700;padding:4px 9px;border-radius:6px;margin-top:8px}
 .page-view{display:none}
 .page-view.active{display:block}
 .view-title{font-size:21px;color:var(--navy);margin:0 0 5px}
-.view-subtitle{font-size:11px;color:var(--muted);margin:0 0 20px}
-.course-detail{display:grid;grid-template-columns:1fr auto;gap:14px;align-items:center}
-.course-detail h3{margin:5px 0;font-size:15px}
-.course-detail p{font-size:10px;color:var(--muted);margin:0}
+.view-subtitle{font-size:12px;color:var(--muted);margin:0 0 20px}
 .filter-row{display:flex;gap:7px;flex-wrap:wrap;margin:14px 0}
-.filter{border:1px solid var(--line);background:#fff;padding:7px 11px;border-radius:20px;font-size:9px;color:var(--muted)}
+.filter{border:1px solid var(--line);background:#fff;padding:7px 11px;border-radius:20px;font-size:10px;font-weight:600;color:var(--muted)}
 .filter.active{background:var(--blue-light);color:var(--blue);border-color:#cddcf1}
 .catalog-grid{display:grid;grid-template-columns:1fr 1fr;gap:11px}
 .catalog-card{background:#fff;border:1px solid var(--line);border-radius:11px;padding:14px}
 .catalog-card .course-art{margin-bottom:10px}
-.catalog-card h3{font-size:12px;margin:0 0 5px}
-.catalog-card p{font-size:9px;color:var(--muted);margin:0 0 10px}
-.resource-row{background:#fff;border:1px solid var(--line);border-radius:9px;padding:13px;margin:8px 0;display:flex;justify-content:space-between;gap:12px;font-size:10px}
-.resource-row span{color:var(--muted)}
-.check-row{display:flex;gap:11px;align-items:center;background:#fff;border:1px solid var(--line);border-radius:9px;padding:12px;margin:8px 0;font-size:11px}
-.check-row input{accent-color:var(--teal);width:15px;height:15px}
-.notice{font-size:10px;color:var(--muted);margin-top:15px;padding:12px;background:#f0f3f7;border-radius:9px}
+.catalog-card h3{font-size:13px;margin:0 0 5px}
+.catalog-card p{font-size:11px;color:var(--muted);margin:0 0 10px}
+.resource-row{background:#fff;border:1px solid var(--line);border-radius:9px;padding:13px;margin:8px 0;display:flex;justify-content:space-between;align-items:center;gap:12px;font-size:12px}
+.resource-row span{color:var(--muted);font-size:11px}
+.notice{font-size:11px;color:var(--muted);margin-top:15px;padding:12px;background:#f0f3f7;border-radius:9px}
 .callout{padding:17px;background:#edf3fc;border-radius:12px;margin-top:16px}
-.callout strong{color:var(--navy);font-size:12px}
-.callout p{font-size:11px;color:var(--muted);margin:5px 0 0}
+.callout strong{color:var(--navy);font-size:13px}
+.callout p{font-size:12px;color:var(--muted);margin:5px 0 0}
 .field-group{margin:18px 0}
 .field-group>label{font-size:12px;font-weight:700;color:var(--navy);display:block;margin-bottom:9px}
 .choice-grid{display:grid;grid-template-columns:1fr 1fr;gap:9px}
-.choice{display:flex;gap:9px;align-items:flex-start;border:1px solid var(--line);border-radius:10px;padding:11px;background:#fff;cursor:pointer;font-size:10px;color:var(--ink)}
+.choice{display:flex;gap:9px;align-items:flex-start;border:1px solid var(--line);border-radius:10px;padding:11px;background:#fff;cursor:pointer;font-size:11px;color:var(--ink)}
 .choice:has(input:checked){border-color:var(--blue);background:#f1f5fc}
 .choice input{accent-color:var(--blue);margin-top:2px}
-.choice small{display:block;color:var(--muted);font-size:9px;margin-top:3px}
+.choice small{display:block;color:var(--muted);font-size:10px;margin-top:3px}
 .profile-summary{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:15px}
 .profile-stat{padding:13px;background:#f5f8fc;border-radius:10px}
 .profile-stat span{display:block;font-size:9px;color:var(--muted);text-transform:uppercase;letter-spacing:.7px}
 .profile-stat strong{font-size:12px;color:var(--navy)}
 .lesson-methods{display:flex;gap:7px;flex-wrap:wrap;margin:14px 0}
-.method-btn{background:#fff;border:1px solid var(--line);border-radius:8px;padding:8px 11px;font-size:10px;color:var(--muted)}
+.method-btn{background:#fff;border:1px solid var(--line);border-radius:8px;padding:8px 12px;font-size:11px;font-weight:600;color:var(--muted)}
 .method-btn.active{background:var(--blue-light);border-color:#cbdaf1;color:var(--blue);font-weight:700}
 .lesson-content{background:#fff;border:1px solid var(--line);border-radius:12px;padding:18px;margin-top:12px}
-.lesson-content h3{font-size:14px;color:var(--navy);margin:0 0 8px}
-.lesson-content p{font-size:11px;color:var(--muted)}
+.lesson-content h3{font-size:15px;color:var(--navy);margin:0 0 8px}
+.lesson-content p{font-size:12px;color:var(--muted)}
 .lesson-visual{background:#edf3fc;padding:17px;border-radius:10px;margin:12px 0;text-align:center;color:var(--navy)}
-.lesson-visual strong{font-size:12px;display:block}
-.lesson-visual span{font-size:10px;color:var(--muted)}
+.lesson-visual strong{font-size:13px;display:block}
+.lesson-visual span{font-size:11px;color:var(--muted)}
 .lesson-steps{display:grid;gap:8px;margin-top:12px}
-.lesson-step{background:#f5f7fa;padding:11px;border-radius:8px;font-size:10px}
-.quiz-option{display:block;border:1px solid var(--line);border-radius:9px;padding:11px;margin:8px 0;background:#fff;font-size:10px;cursor:pointer}
+.lesson-step{background:#f5f7fa;padding:11px;border-radius:8px;font-size:11px}
+.quiz-option{display:block;border:1px solid var(--line);border-radius:9px;padding:11px;margin:8px 0;background:#fff;font-size:11px;cursor:pointer}
 .quiz-option:has(input:checked){border-color:var(--blue);background:#f1f5fc}
 .quiz-option input{accent-color:var(--blue);margin-right:8px}
-.feedback{padding:12px;border-radius:9px;margin-top:12px;font-size:10px;display:none}
+.feedback{padding:12px;border-radius:9px;margin-top:12px;font-size:11px;display:none}
 .feedback.show{display:block}
 .feedback.good{background:#eaf5f2;color:#286e63}
 .feedback.try{background:#fff5e5;color:#8a641f}
 .recommendation-result{border:1px solid #d6e8e2;background:#f0f7f5;padding:15px;border-radius:11px;margin-top:14px}
-.recommendation-result strong{font-size:12px;color:#286e63}
-.recommendation-result p{font-size:10px;color:#526e67;margin:5px 0 0}
+.recommendation-result strong{font-size:12px;color:#286e63;display:block}
+.recommendation-result p{font-size:11px;color:#526e67;margin:5px 0 0}
 .evaluation{display:grid;grid-template-columns:repeat(3,1fr);gap:14px;margin-top:23px}
 .eval-card{border-top:3px solid var(--teal);background:#fff;padding:17px;border-radius:0 0 11px 11px}
-.eval-card strong{font-size:12px}
-.eval-card p{font-size:11px;color:var(--muted);margin:7px 0 0}
+.eval-card strong{font-size:13px}
+.eval-card p{font-size:12px;color:var(--muted);margin:7px 0 0}
 .reflection{background:var(--navy);color:#fff;padding:33px;border-radius:17px;margin-top:26px}
 .reflection h3{font-size:19px;margin:0 0 10px}
 .reflection p{font-size:13px;color:#d1dce9;max-width:790px;margin:0}
-.footer{padding:35px 0;text-align:center;color:#8792a1;font-size:10px}
+.footer{padding:35px 0;text-align:center;color:#8792a1;font-size:11px}
 @media(max-width:850px){
  .topbar nav{display:none}
- .cards,.evaluation{grid-template-columns:1fr}
+ .cards,.evaluation,.compare-grid{grid-template-columns:1fr}
  .grid-2,.objectives{grid-template-columns:1fr}
  .app{grid-template-columns:1fr}
  .sidebar{display:none}
+ .mobile-nav{display:flex}
  .dashboard-grid{grid-template-columns:1fr}
  .prototype-intro{display:block}
 }
@@ -193,8 +208,8 @@ button{cursor:pointer}
  .container{padding:0 17px}
  .hero{padding:48px 0 38px}
  .project-meta{grid-template-columns:1fr 1fr}
- .app-main{padding:13px}
- .demo-shell{padding:7px}
+ .app-main{padding:15px}
+ .demo-shell{padding:9px}
  .catalog-grid,.choice-grid,.profile-summary{grid-template-columns:1fr}
  .app-top{align-items:flex-start;flex-direction:column}
 }
@@ -204,7 +219,7 @@ button{cursor:pointer}
 <body>
 <header class="topbar">
  <a class="brand" href="index.html">RATHESA KODEESWARAN</a>
- <nav>
+ <nav aria-label="Primary navigation">
   <a href="index.html#work">Projects</a>
   <a href="index.html#about">About</a>
   <a href="index.html#contact">Contact</a>
@@ -221,7 +236,7 @@ button{cursor:pointer}
    <span class="pill">UX/UI Design</span>
    <span class="pill">Adult Learning</span>
    <span class="pill">Adaptive Learning</span>
-   <span class="pill">AI Learning Concept</span>
+   <span class="pill">Explainable Recommendations</span>
    <span class="pill">Information Architecture</span>
   </div>
   <div class="project-meta">
@@ -242,6 +257,28 @@ button{cursor:pointer}
    <strong>The design problem</strong>
    <p>How might we create a learning platform that responds to individual preferences and learning progress, helping employees engage with content in ways that support their development?</p>
   </div>
+
+  <div class="compare-grid">
+   <div class="compare-card before">
+    <span class="compare-tag">Before · Typical LMS friction</span>
+    <h3>Static, one-size-fits-all delivery</h3>
+    <ul>
+     <li>Every employee receives the same slide deck or long video regardless of prior experience.</li>
+     <li>Missed quiz questions only show a score without offering an alternative explanation.</li>
+     <li>Course recommendations feel opaque with no explanation of why they appear.</li>
+    </ul>
+   </div>
+   <div class="compare-card after">
+    <span class="compare-tag">After · LearnFlow UX response</span>
+    <h3>Flexible, learner-controlled pathways</h3>
+    <ul>
+     <li>Learners switch between visual guides, readings, worked examples, and practice on demand.</li>
+     <li>Knowledge checks trigger targeted follow-up formats matched to the learner's preferences.</li>
+     <li>Every suggestion includes a transparent "Why this appeared" note and remains optional.</li>
+    </ul>
+   </div>
+  </div>
+
   <div class="grid-2">
    <div class="panel">
     <h3>Learner needs</h3>
@@ -257,7 +294,7 @@ button{cursor:pointer}
 
 <section class="section white">
  <div class="container">
-  <div class="eyebrow">02 · Audience & objectives</div>
+  <div class="eyebrow">02 · Audience &amp; objectives</div>
   <h2 class="section-heading">Designing around individual learners</h2>
   <p class="lead">LearnFlow is intended for employees balancing required workplace training with optional professional development.</p>
   <div class="cards">
@@ -270,7 +307,7 @@ button{cursor:pointer}
    <div class="objective"><span class="check">✓</span><span>Allow learners to communicate their preferred ways of engaging with content.</span></div>
    <div class="objective"><span class="check">✓</span><span>Present learning through a choice of instructional methods.</span></div>
    <div class="objective"><span class="check">✓</span><span>Use knowledge checks to identify topics that may need reinforcement.</span></div>
-   <div class="objective"><span class="check">✓</span><span>Adjust learning suggestions based on preferences and demonstrated progress.</span></div>
+   <div class="objective"><span class="check">✓</span><span>Adjust learning suggestions transparently based on preferences and demonstrated progress.</span></div>
   </div>
  </div>
 </section>
@@ -299,39 +336,48 @@ button{cursor:pointer}
   <div class="prototype-intro">
    <div>
     <h2 class="section-heading">Explore your LearnFlow experience</h2>
-    <p>Try the sample learner profile, explore course options, and complete an adaptive lesson. Your choices change the sample learning recommendations during this session.</p>
+    <p>Try the sample learner profile, explore course options, and complete an adaptive lesson. Your choices update the transparent learning recommendations during this session.</p>
    </div>
    <span class="pill">Interactive concept</span>
   </div>
 
   <div class="demo-shell">
    <div class="app">
-    <aside class="sidebar">
+    <aside class="sidebar" aria-label="LearnFlow workspace navigation">
      <div class="app-logo">learn<span>flow</span></div>
      <div class="profile">
-      <div class="avatar">JD</div>
-      <div><strong>Jordan Davis</strong><small>Learning account</small></div>
+      <div class="avatar">PP</div>
+      <div><strong>Priya Patel</strong><small>Learning account</small></div>
      </div>
      <div class="nav-label">Workspace</div>
-     <div class="nav-item active" data-view="overview">⌂ &nbsp; Overview</div>
-     <div class="nav-item" data-view="my-learning">▤ &nbsp; My learning</div>
-     <div class="nav-item" data-view="discover">⌕ &nbsp; Discover courses</div>
-     <div class="nav-item" data-view="resources">▧ &nbsp; Resources</div>
+     <button type="button" class="nav-item active" data-view="overview" aria-current="page">⌂ &nbsp; Overview</button>
+     <button type="button" class="nav-item" data-view="my-learning">▤ &nbsp; My learning</button>
+     <button type="button" class="nav-item" data-view="discover">⌕ &nbsp; Discover courses</button>
+     <button type="button" class="nav-item" data-view="resources">▧ &nbsp; Resources</button>
      <div class="nav-label">Personalization</div>
-     <div class="nav-item" data-view="profile-view">◎ &nbsp; My learning profile</div>
-     <div class="nav-item" data-view="adaptive">✧ &nbsp; Adaptive lesson</div>
+     <button type="button" class="nav-item" data-view="profile-view">◎ &nbsp; My learning profile</button>
+     <button type="button" class="nav-item" data-view="adaptive">✧ &nbsp; Adaptive lesson</button>
     </aside>
 
     <main class="app-main">
+     <div class="mobile-nav" aria-label="Mobile workspace navigation">
+      <button type="button" class="active" data-view="overview">Overview</button>
+      <button type="button" data-view="my-learning">My learning</button>
+      <button type="button" data-view="discover">Discover</button>
+      <button type="button" data-view="resources">Resources</button>
+      <button type="button" data-view="profile-view">Profile</button>
+      <button type="button" data-view="adaptive">Adaptive lesson</button>
+     </div>
+
      <div class="app-top">
       <strong>LEARNING WORKSPACE</strong>
-      <small>Sample learner account · Jordan Davis</small>
+      <small>Sample learner account · Priya Patel</small>
      </div>
 
      <!-- DASHBOARD -->
      <div class="page-view active" id="overview">
       <div class="welcome">
-       <h2>Good morning, Jordan 👋</h2>
+       <h2>Good morning, Priya 👋</h2>
        <p>Your learning journey, organized around your goals and progress.</p>
       </div>
       <div class="dashboard-grid">
@@ -341,7 +387,7 @@ button{cursor:pointer}
         <p>Build practical communication skills for everyday workplace conversations.</p>
         <div class="progress-track"><div class="progress-fill" style="width:60%"></div></div>
         <div class="progress-label"><span>Course progress</span><strong>60%</strong></div>
-        <button class="primary-btn" onclick="openCourse('communication')">Continue course →</button>
+        <button type="button" class="primary-btn" onclick="openCourse('communication')">Continue course →</button>
        </div>
        <div class="dash-card">
         <h3>Your learning at a glance</h3>
@@ -357,18 +403,18 @@ button{cursor:pointer}
         <div class="course-row">
          <div class="course-art art-green">✦</div>
          <div><strong>Giving and Receiving Feedback</strong><small>20 min · Communication</small></div>
-         <button class="secondary-btn" onclick="openCourse('feedback')">View</button>
+         <button type="button" class="secondary-btn" onclick="openCourse('feedback')">View</button>
         </div>
         <div class="course-row">
          <div class="course-art art-gold">◇</div>
          <div><strong>Time Management Essentials</strong><small>15 min · Productivity</small></div>
-         <button class="secondary-btn" onclick="openCourse('time')">View</button>
+         <button type="button" class="secondary-btn" onclick="openCourse('time')">View</button>
         </div>
        </div>
        <div class="dash-card recommendation">
         <h3>Your learning profile</h3>
-        <p id="dashboard-profile-summary">Tell LearnFlow how you prefer to engage with learning content to explore personalized suggestions.</p>
-        <button class="secondary-btn" onclick="goTo('profile-view')">Set preferences</button>
+        <p id="dashboard-profile-summary">Currently set to Visual &amp; Practice formats (10–20 min sessions). Update your preferences to tailor course suggestions.</p>
+        <button type="button" class="secondary-btn" onclick="goTo('profile-view')">Set preferences</button>
        </div>
       </div>
      </div>
@@ -382,17 +428,17 @@ button{cursor:pointer}
        <div class="course-row">
         <div class="course-art art-blue">▣</div>
         <div style="flex:1"><strong>Communicating with Confidence</strong><small>60% complete · 25 min</small><div class="progress-track" style="margin-top:8px"><div class="progress-fill" style="width:60%"></div></div></div>
-        <button class="secondary-btn" onclick="openCourse('communication')">Open</button>
+        <button type="button" class="secondary-btn" onclick="openCourse('communication')">Open</button>
        </div>
        <div class="course-row">
         <div class="course-art art-green">✦</div>
         <div style="flex:1"><strong>Workplace Cybersecurity</strong><small>30% complete · 20 min</small><div class="progress-track" style="margin-top:8px"><div class="progress-fill" style="width:30%"></div></div></div>
-        <button class="secondary-btn" onclick="openCourse('cyber')">Open</button>
+        <button type="button" class="secondary-btn" onclick="openCourse('cyber')">Open</button>
        </div>
        <div class="course-row">
         <div class="course-art art-gold">◇</div>
         <div style="flex:1"><strong>Introduction to Project Planning</strong><small>10% complete · 35 min</small><div class="progress-track" style="margin-top:8px"><div class="progress-fill" style="width:10%"></div></div></div>
-        <button class="secondary-btn" onclick="openCourse('project')">Open</button>
+        <button type="button" class="secondary-btn" onclick="openCourse('project')">Open</button>
        </div>
       </div>
       <div class="dash-card" style="margin-top:14px">
@@ -406,16 +452,16 @@ button{cursor:pointer}
       <h2 class="view-title">Discover courses</h2>
       <p class="view-subtitle">Explore learning opportunities that support your development.</p>
       <div class="filter-row">
-       <button class="filter active" onclick="filterCourses('all',this)">All courses</button>
-       <button class="filter" onclick="filterCourses('communication',this)">Communication</button>
-       <button class="filter" onclick="filterCourses('technology',this)">Technology</button>
-       <button class="filter" onclick="filterCourses('productivity',this)">Productivity</button>
+       <button type="button" class="filter active" onclick="filterCourses('all',this)">All courses</button>
+       <button type="button" class="filter" onclick="filterCourses('communication',this)">Communication</button>
+       <button type="button" class="filter" onclick="filterCourses('technology',this)">Technology</button>
+       <button type="button" class="filter" onclick="filterCourses('productivity',this)">Productivity</button>
       </div>
       <div class="catalog-grid">
-       <div class="catalog-card" data-category="communication"><div class="course-art art-green">✦</div><h3>Giving and Receiving Feedback</h3><p>Practice constructive feedback and active listening. · 20 min</p><button class="secondary-btn" onclick="openCourse('feedback')">View course</button></div>
-       <div class="catalog-card" data-category="productivity"><div class="course-art art-gold">◇</div><h3>Time Management Essentials</h3><p>Explore practical ways to prioritize tasks. · 15 min</p><button class="secondary-btn" onclick="openCourse('time')">View course</button></div>
-       <div class="catalog-card" data-category="technology"><div class="course-art art-blue">▣</div><h3>Workplace Cybersecurity</h3><p>Recognize and respond to common risks. · 20 min</p><button class="secondary-btn" onclick="openCourse('cyber')">View course</button></div>
-       <div class="catalog-card" data-category="communication"><div class="course-art art-green">◎</div><h3>Communicating with Confidence</h3><p>Build confidence in everyday conversations. · 25 min</p><button class="secondary-btn" onclick="openCourse('communication')">View course</button></div>
+       <div class="catalog-card" data-category="communication"><div class="course-art art-green">✦</div><h3>Giving and Receiving Feedback</h3><p>Practice constructive feedback and active listening. · 20 min</p><button type="button" class="secondary-btn" onclick="openCourse('feedback')">View course</button></div>
+       <div class="catalog-card" data-category="productivity"><div class="course-art art-gold">◇</div><h3>Time Management Essentials</h3><p>Explore practical ways to prioritize tasks. · 15 min</p><button type="button" class="secondary-btn" onclick="openCourse('time')">View course</button></div>
+       <div class="catalog-card" data-category="technology"><div class="course-art art-blue">▣</div><h3>Workplace Cybersecurity</h3><p>Recognize and respond to common risks. · 20 min</p><button type="button" class="secondary-btn" onclick="openCourse('cyber')">View course</button></div>
+       <div class="catalog-card" data-category="communication"><div class="course-art art-green">◎</div><h3>Communicating with Confidence</h3><p>Build confidence in everyday conversations. · 25 min</p><button type="button" class="secondary-btn" onclick="openCourse('communication')">View course</button></div>
       </div>
      </div>
 
@@ -437,44 +483,44 @@ button{cursor:pointer}
       <div class="dash-card">
        <span class="course-tag">Your preferences</span>
        <h3 style="margin-top:8px">How do you prefer to explore new information?</h3>
-       <p style="font-size:10px;color:var(--muted)">Choose the content formats you would like to have available. You can select more than one.</p>
+       <p style="font-size:11px;color:var(--muted)">Choose the content formats you would like to have available. You can select more than one.</p>
 
        <div class="field-group">
         <label>Preferred content formats</label>
         <div class="choice-grid">
-         <label class="choice"><input type="checkbox" name="format" value="visual" checked><span><strong>Visual explanations</strong><small>Diagrams, charts, infographics and screenshots.</small></span></label>
-         <label class="choice"><input type="checkbox" name="format" value="reading"><span><strong>Reading and reference</strong><small>Written explanations, guides and summaries.</small></span></label>
-         <label class="choice"><input type="checkbox" name="format" value="demonstration"><span><strong>Demonstrations</strong><small>Videos, narrated walkthroughs and examples.</small></span></label>
-         <label class="choice"><input type="checkbox" name="format" value="practice" checked><span><strong>Hands-on practice</strong><small>Scenarios, simulations and interactive activities.</small></span></label>
+         <label class="choice"><input type="checkbox" name="format" value="Visual" checked><span><strong>Visual explanations</strong><small>Diagrams, charts, infographics and screenshots.</small></span></label>
+         <label class="choice"><input type="checkbox" name="format" value="Reading"><span><strong>Reading and reference</strong><small>Written explanations, guides and summaries.</small></span></label>
+         <label class="choice"><input type="checkbox" name="format" value="Demonstrations"><span><strong>Demonstrations</strong><small>Videos, narrated walkthroughs and examples.</small></span></label>
+         <label class="choice"><input type="checkbox" name="format" value="Practice" checked><span><strong>Hands-on practice</strong><small>Scenarios, simulations and interactive activities.</small></span></label>
         </div>
        </div>
 
        <div class="field-group">
         <label for="session-length">What learning session length works best for you?</label>
         <select id="session-length" style="width:100%;padding:11px;border:1px solid var(--line);border-radius:9px;background:#fff;font-size:11px">
-         <option value="short">Short sessions (5–10 minutes)</option>
-         <option value="medium" selected>Medium sessions (10–20 minutes)</option>
-         <option value="long">Longer sessions (20–30 minutes)</option>
-         <option value="flexible">A mix, depending on the topic</option>
+         <option value="5–10 minutes">Short sessions (5–10 minutes)</option>
+         <option value="10–20 minutes" selected>Medium sessions (10–20 minutes)</option>
+         <option value="20–30 minutes">Longer sessions (20–30 minutes)</option>
+         <option value="Flexible mix">A mix, depending on the topic</option>
         </select>
        </div>
 
        <div class="field-group">
         <label for="support-level">What kind of support would you find most useful?</label>
         <select id="support-level" style="width:100%;padding:11px;border:1px solid var(--line);border-radius:9px;background:#fff;font-size:11px">
-         <option value="guided">Step-by-step guidance and examples</option>
-         <option value="balanced" selected>A balance of guidance and independent practice</option>
-         <option value="independent">Independent exploration and challenges</option>
+         <option value="Step-by-step guidance">Step-by-step guidance and examples</option>
+         <option value="Balanced guidance" selected>A balance of guidance and independent practice</option>
+         <option value="Independent challenges">Independent exploration and challenges</option>
         </select>
        </div>
 
-       <button class="primary-btn" onclick="saveProfile()">Save my preferences →</button>
-       <p id="profile-feedback" style="font-size:10px;color:var(--teal);margin:10px 0 0"></p>
+       <button type="button" class="primary-btn" onclick="saveProfile()">Save my preferences →</button>
+       <p id="profile-feedback" style="font-size:11px;color:var(--teal);font-weight:700;margin:10px 0 0" role="status"></p>
       </div>
 
       <div class="dash-card" style="margin-top:14px">
        <h3>Your current learning profile</h3>
-       <p style="font-size:10px;color:var(--muted)">A summary of the preferences you selected. These are flexible choices, not fixed learning-style categories.</p>
+       <p style="font-size:11px;color:var(--muted)">A summary of the preferences you selected. These are flexible choices, not fixed learning-style categories.</p>
        <div class="profile-summary">
         <div class="profile-stat"><span>Preferred formats</span><strong id="summary-formats">Visual · Practice</strong></div>
         <div class="profile-stat"><span>Session length</span><strong id="summary-session">10–20 minutes</strong></div>
@@ -484,28 +530,28 @@ button{cursor:pointer}
       </div>
       <div class="callout">
        <strong>Your choices can change</strong>
-       <p>People may prefer different formats for different subjects. LearnFlow should allow learners to switch methods whenever they need to.</p>
+       <p>People may prefer different formats for different subjects. LearnFlow allows learners to switch methods whenever they need to.</p>
       </div>
      </div>
 
      <!-- ADAPTIVE LESSON -->
      <div class="page-view" id="adaptive">
       <h2 class="view-title">Your adaptive lesson</h2>
-      <p class="view-subtitle">Explore how the platform could adjust an explanation and recommend additional practice.</p>
+      <p class="view-subtitle">Switch instructional formats at any time, then answer the knowledge check to see how LearnFlow adapts.</p>
 
       <div class="dash-card">
        <span class="course-tag">Sample lesson · Workplace communication</span>
        <h3 style="margin-top:7px">Giving constructive feedback</h3>
-       <p style="font-size:10px;color:var(--muted)">The same learning objective can be explored through different instructional methods. Select a method below to experience the alternatives.</p>
+       <p style="font-size:11px;color:var(--muted)">The same learning objective can be explored through different instructional methods. Select a method below to experience the alternatives.</p>
 
-       <div class="lesson-methods">
-        <button class="method-btn active" data-method="visual" onclick="changeMethod('visual',this)">Visual guide</button>
-        <button class="method-btn" data-method="reading" onclick="changeMethod('reading',this)">Read</button>
-        <button class="method-btn" data-method="demonstration" onclick="changeMethod('demonstration',this)">Example</button>
-        <button class="method-btn" data-method="practice" onclick="changeMethod('practice',this)">Practice</button>
+       <div class="lesson-methods" role="tablist" aria-label="Instructional format switcher">
+        <button type="button" class="method-btn active" onclick="setLessonMode('visual',this)">Visual guide</button>
+        <button type="button" class="method-btn" onclick="setLessonMode('read',this)">Read</button>
+        <button type="button" class="method-btn" onclick="setLessonMode('example',this)">Example</button>
+        <button type="button" class="method-btn" onclick="setLessonMode('practice',this)">Practice</button>
        </div>
 
-       <div class="lesson-content" id="lesson-content">
+       <div class="lesson-content" id="lesson-body">
         <h3>Three parts of constructive feedback</h3>
         <p>Constructive feedback focuses on a specific situation, explains the observed behaviour, and describes its impact.</p>
         <div class="lesson-visual">
@@ -513,54 +559,57 @@ button{cursor:pointer}
          <span>A simple structure for a clear feedback conversation.</span>
         </div>
         <div class="lesson-steps">
-         <div class="lesson-step"><strong>1. Situation</strong><br>Describe when or where something happened.</div>
-         <div class="lesson-step"><strong>2. Behaviour</strong><br>Identify the specific action you observed.</div>
-         <div class="lesson-step"><strong>3. Impact</strong><br>Explain the effect of that action.</div>
+         <div class="lesson-step"><strong>1. Situation:</strong> Describe when or where something happened.</div>
+         <div class="lesson-step"><strong>2. Behaviour:</strong> Identify the specific action you observed.</div>
+         <div class="lesson-step"><strong>3. Impact:</strong> Explain the effect of that action on the team or task.</div>
         </div>
+        <p style="margin-top:10px;font-size:10px;color:var(--teal);font-weight:700">Visual guide selected. You can switch formats whenever you want.</p>
        </div>
-       <p id="method-note" style="font-size:10px;color:var(--muted);margin:12px 0 0">Visual guide selected. You can switch formats whenever you want.</p>
       </div>
 
       <div class="dash-card" style="margin-top:14px">
        <h3>Knowledge check</h3>
        <p style="font-size:11px;color:var(--muted)">A colleague submits a report after the deadline, delaying the team's next step. Which response is the clearest example of constructive feedback?</p>
-       <label class="quiz-option"><input type="radio" name="quiz" value="a"> "You are always late with your work."</label>
-       <label class="quiz-option"><input type="radio" name="quiz" value="b"> "The report arrived after the deadline, which delayed the team's review. Can we discuss how to avoid this next time?"</label>
-       <label class="quiz-option"><input type="radio" name="quiz" value="c"> "Don't worry about the deadline. It doesn't matter."</label>
-       <button class="primary-btn" onclick="checkAnswer()">Submit answer</button>
-       <div id="quiz-feedback" class="feedback"></div>
-       <div id="adaptive-recommendation" class="recommendation-result" style="display:none">
-        <strong id="adaptive-title">Your next learning suggestion</strong>
-        <p id="adaptive-copy"></p>
+       <label class="quiz-option"><input type="radio" name="lf-quiz" value="a"> "You are always late with your work."</label>
+       <label class="quiz-option"><input type="radio" name="lf-quiz" value="b"> "The report arrived after the deadline, which delayed the team's review. Can we discuss how to avoid this next time?"</label>
+       <label class="quiz-option"><input type="radio" name="lf-quiz" value="c"> "Don't worry about the deadline. It doesn't matter."</label>
+       <button type="button" class="primary-btn" style="margin-top:10px" onclick="checkAdaptiveQuiz()">Submit answer</button>
+       <div class="feedback" id="quiz-feedback" role="status"></div>
+
+       <div class="recommendation-result" id="adaptive-suggestion">
+        <strong>Your next learning suggestion</strong>
+        <p id="suggestion-text">Answer the knowledge check above to see how LearnFlow pairs your result with your saved learning preferences.</p>
+        <span class="why-badge" id="suggestion-why">Why this appeared: Waiting for knowledge-check input</span>
        </div>
       </div>
      </div>
 
      <!-- COURSE DETAILS -->
-     <div class="page-view" id="course-detail">
-      <h2 class="view-title" id="detail-title">Course details</h2>
-      <p class="view-subtitle" id="detail-description"></p>
+     <div class="page-view" id="course-detail-view">
+      <button type="button" class="secondary-btn" onclick="goTo('discover')" style="margin-bottom:14px">← Back to courses</button>
       <div class="dash-card">
-       <div class="course-detail">
-        <div><span class="course-tag" id="detail-category">COURSE</span><h3 id="detail-name"></h3><p id="detail-duration"></p></div>
-        <div class="course-art art-blue" style="width:55px;height:55px">▣</div>
+       <span class="course-tag" id="detail-tag">COURSE</span>
+       <h2 class="view-title" id="detail-title" style="margin-top:6px">Course details</h2>
+       <p class="view-subtitle" id="detail-desc"></p>
+       <div class="callout" style="margin-top:0">
+        <strong>What you'll explore</strong>
+        <p id="detail-topics"></p>
        </div>
-       <div class="callout"><strong>What you'll explore</strong><p id="detail-summary"></p></div>
-       <div class="callout" style="background:#f0f7f5">
+       <div class="recommendation-result">
         <strong>Personalized learning suggestion</strong>
-        <p id="course-suggestion">Set your preferences to explore a suggested learning format.</p>
+        <p id="detail-rec"></p>
+        <span class="why-badge" id="detail-why"></span>
        </div>
-       <button class="primary-btn" style="margin-top:16px" onclick="startCourse()">Start learning →</button>
-       <button class="secondary-btn" style="margin:16px 0 0 7px" onclick="goTo('discover')">Back to courses</button>
-       <p id="start-feedback" style="font-size:10px;color:var(--teal);margin-top:11px"></p>
+       <button type="button" class="primary-btn" style="margin-top:16px" onclick="goTo('adaptive')">Start sample adaptive lesson →</button>
       </div>
      </div>
 
+     <div class="notice">
+      Prototype note: This is a front-end concept with sample learner information, predefined course content, and rule-based adaptive responses. It does not connect to a live LMS, store accounts, or use a live AI model.
+     </div>
     </main>
    </div>
   </div>
-
-  <p class="notice">Prototype note: This is a front-end concept with sample learner information, predefined course content, and rule-based adaptive responses. It does not connect to a live LMS, store accounts, or use a live AI model.</p>
  </div>
 </section>
 
@@ -569,27 +618,13 @@ button{cursor:pointer}
   <div class="eyebrow">05 · How adaptive learning could work</div>
   <h2 class="section-heading">A learning experience that responds over time</h2>
   <p class="lead">In a future implementation, an adaptive recommendation engine could combine learner-selected preferences with performance and engagement data to suggest relevant learning activities.</p>
-
   <div class="grid-2">
-   <div class="panel">
-    <h3>1. Understand the learner</h3>
-    <p>Collect optional preferences, learning goals, selected content formats, and preferred session length.</p>
-   </div>
-   <div class="panel">
-    <h3>2. Observe learning activity</h3>
-    <p>Review knowledge-check results, course progress, attempts, learner feedback, and topics that may need additional support.</p>
-   </div>
-   <div class="panel">
-    <h3>3. Recommend a learning method</h3>
-    <p>Suggest a relevant combination of explanations, examples, demonstrations, practice, and review activities.</p>
-   </div>
-   <div class="panel">
-    <h3>4. Refine recommendations</h3>
-    <p>Use new activity and learner feedback to improve suggestions while allowing learners to change or ignore them.</p>
-   </div>
+   <div class="panel"><h3>1. Understand the learner</h3><p>Collect optional preferences, learning goals, selected content formats, and preferred session length.</p></div>
+   <div class="panel"><h3>2. Observe learning activity</h3><p>Review knowledge-check results, course progress, attempts, learner feedback, and topics that may need additional support.</p></div>
+   <div class="panel"><h3>3. Recommend a learning method</h3><p>Suggest a relevant combination of explanations, examples, demonstrations, practice, and review activities.</p></div>
+   <div class="panel"><h3>4. Refine recommendations</h3><p>Use new activity and learner feedback to improve suggestions while allowing learners to change or ignore them.</p></div>
   </div>
-
-  <div class="problem" style="margin-top:25px">
+  <div class="callout">
    <strong>Example adaptive response</strong>
    <p>If a learner struggles with a knowledge check, the system could offer a simpler explanation, a worked example, or another practice activity. It should not assume that one incorrect answer means the learner has a particular learning style or ability.</p>
   </div>
@@ -606,13 +641,9 @@ button{cursor:pointer}
    <div class="eval-card"><strong>Learning progress</strong><p>Do knowledge checks show improvement over time? Are learners able to apply what they have practised?</p></div>
    <div class="eval-card"><strong>Learner experience</strong><p>Do employees find recommendations relevant, understandable, and easy to control?</p></div>
   </div>
- </div>
-</section>
 
-<section class="section">
- <div class="container">
-  <div class="eyebrow">07 · Reflection</div>
   <div class="reflection">
+   <div class="eyebrow" style="color:#83c5bb;margin-bottom:8px">07 · Reflection</div>
    <h3>Personalized learning should respond to people, not put them into boxes.</h3>
    <p>LearnFlow explores how user-centred design and adaptive learning principles can support more flexible workplace learning. By combining learner preferences with progress and knowledge-check feedback, the platform could help employees access relevant explanations and practice. The goal is not to assign a permanent learning style, but to give learners more choice and provide useful support as their needs change.</p>
   </div>
@@ -620,238 +651,190 @@ button{cursor:pointer}
 </section>
 
 <footer class="footer">
- <div class="container">Rathesa Kodeeswaran · Learning Experience Design Portfolio · 2026</div>
+ Rathesa Kodeeswaran · Learning Experience Design Portfolio · 2026
 </footer>
 
 <script>
-const courseData={
- communication:{
-  name:"Communicating with Confidence",
-  category:"Communication",
-  duration:"25 minutes · Intermediate",
-  description:"Build practical communication skills for everyday workplace conversations.",
-  summary:"Explore active listening, clear communication, and practical approaches to common workplace conversations."
+const profileState = {
+ formats: ['Visual', 'Practice'],
+ session: '10–20 minutes',
+ support: 'Balanced guidance'
+};
+
+const courses = {
+ communication: {
+  tag: 'COMMUNICATION · 25 MIN',
+  title: 'Communicating with Confidence',
+  desc: 'Build practical communication skills for everyday workplace conversations, meetings, and written updates.',
+  topics: 'Structuring clear messages, active listening cues, and navigating difficult team discussions.'
  },
- feedback:{
-  name:"Giving and Receiving Feedback",
-  category:"Communication",
-  duration:"20 minutes · Beginner",
-  description:"Practice constructive feedback and active listening.",
-  summary:"Learn how to prepare for feedback conversations, communicate observations clearly, and respond constructively."
+ feedback: {
+  tag: 'COMMUNICATION · 20 MIN',
+  title: 'Giving and Receiving Feedback',
+  desc: 'Practice constructive feedback and active listening using the Situation–Behaviour–Impact model.',
+  topics: 'Preparing specific examples, framing impact without blame, and inviting dialogue.'
  },
- time:{
-  name:"Time Management Essentials",
-  category:"Productivity",
-  duration:"15 minutes · Beginner",
-  description:"Explore practical ways to prioritize tasks and manage competing demands.",
-  summary:"Explore prioritization, realistic planning, and strategies for managing everyday workload."
+ time: {
+  tag: 'PRODUCTIVITY · 15 MIN',
+  title: 'Time Management Essentials',
+  desc: 'Explore practical ways to prioritize tasks, protect focus blocks, and manage competing deadlines.',
+  topics: 'Urgent vs. important triage, realistic daily planning, and communicating capacity.'
  },
- cyber:{
-  name:"Workplace Cybersecurity",
-  category:"Technology",
-  duration:"20 minutes · Beginner",
-  description:"Learn how to recognize and respond to common cybersecurity risks.",
-  summary:"Identify suspicious messages, protect sensitive information, and make safer decisions when working remotely."
+ cyber: {
+  tag: 'TECHNOLOGY · 20 MIN',
+  title: 'Workplace Cybersecurity',
+  desc: 'Recognize and respond to common phishing and social engineering risks in hybrid work environments.',
+  topics: 'Spotting warning signs, applying Pause–Verify–Protect, and reporting suspicious messages.'
  },
- project:{
-  name:"Introduction to Project Planning",
-  category:"Productivity",
-  duration:"35 minutes · Beginner",
-  description:"Build a foundation in organizing and planning project work.",
-  summary:"Explore project objectives, timelines, responsibilities, and ways to keep work organized."
+ project: {
+  tag: 'PRODUCTIVITY · 35 MIN',
+  title: 'Introduction to Project Planning',
+  desc: 'Break down project deliverables, clarify stakeholder roles, and set up shared update habits.',
+  topics: 'Scoping milestones, identifying dependencies, and running concise status check-ins.'
  }
 };
 
-let selectedCourse="communication";
-let learnerProfile={
- formats:["visual","practice"],
- session:"medium",
- support:"balanced",
- saved:false
-};
-let latestScore=null;
+function goTo(viewId){
+ document.querySelectorAll('.page-view').forEach(v => v.classList.remove('active'));
+ const target = document.getElementById(viewId);
+ if (target) target.classList.add('active');
 
-function goTo(view){
- document.querySelectorAll(".page-view").forEach(el=>el.classList.remove("active"));
- document.querySelectorAll(".nav-item").forEach(el=>el.classList.remove("active"));
- const target=document.getElementById(view);
- if(target) target.classList.add("active");
- const nav=document.querySelector('.nav-item[data-view="'+view+'"]');
- if(nav) nav.classList.add("active");
-}
-
-document.querySelectorAll(".nav-item").forEach(item=>{
- item.addEventListener("click",()=>goTo(item.dataset.view));
-});
-
-function saveProfile(){
- const formats=[...document.querySelectorAll('input[name="format"]:checked')].map(input=>input.value);
- if(formats.length===0){
-  document.getElementById("profile-feedback").textContent="Please select at least one content format.";
-  return;
- }
-
- learnerProfile.formats=formats;
- learnerProfile.session=document.getElementById("session-length").value;
- learnerProfile.support=document.getElementById("support-level").value;
- learnerProfile.saved=true;
-
- updateProfileSummary();
-
- document.getElementById("profile-feedback").textContent="Your preferences have been updated for this prototype session.";
- document.getElementById("dashboard-profile-summary").textContent=
-  "Your preferred formats are "+formatNames(formats)+". Your suggestions can now reflect these choices.";
-
- document.getElementById("summary-status").textContent="Preferences saved";
- updateCourseSuggestion();
-}
-
-function formatNames(formats){
- const names={
-  visual:"Visual",
-  reading:"Reading",
-  demonstration:"Demonstrations",
-  practice:"Hands-on practice"
- };
- return formats.map(f=>names[f]).join(" · ");
-}
-
-function updateProfileSummary(){
- document.getElementById("summary-formats").textContent=formatNames(learnerProfile.formats);
- const sessionNames={
-  short:"5–10 minutes",
-  medium:"10–20 minutes",
-  long:"20–30 minutes",
-  flexible:"Flexible"
- };
- const supportNames={
-  guided:"Step-by-step guidance",
-  balanced:"Balanced guidance",
-  independent:"Independent practice"
- };
- document.getElementById("summary-session").textContent=sessionNames[learnerProfile.session];
- document.getElementById("summary-support").textContent=supportNames[learnerProfile.support];
- document.getElementById("summary-status").textContent="Preferences saved";
-}
-
-function updateCourseSuggestion(){
- const suggestions={
-  visual:"A visual guide with diagrams and key ideas could be a useful starting point.",
-  reading:"A written explanation and reference summary could be a useful starting point.",
-  demonstration:"A short demonstration with a worked example could be a useful starting point.",
-  practice:"An interactive activity with guided feedback could be a useful starting point."
- };
- const first=learnerProfile.formats[0]||"visual";
- document.getElementById("course-suggestion").textContent=suggestions[first];
-}
-
-function openCourse(id){
- const course=courseData[id];
- if(!course)return;
- selectedCourse=id;
- document.querySelectorAll(".page-view").forEach(el=>el.classList.remove("active"));
- document.getElementById("course-detail").classList.add("active");
- document.querySelectorAll(".nav-item").forEach(el=>el.classList.remove("active"));
- document.getElementById("detail-title").textContent=course.name;
- document.getElementById("detail-name").textContent=course.name;
- document.getElementById("detail-category").textContent=course.category;
- document.getElementById("detail-duration").textContent=course.duration;
- document.getElementById("detail-description").textContent=course.description;
- document.getElementById("detail-summary").textContent=course.summary;
- document.getElementById("start-feedback").textContent="";
- updateCourseSuggestion();
-}
-
-function startCourse(){
- document.getElementById("start-feedback").textContent=
-  "Sample interaction: "+courseData[selectedCourse].name+
-  " is ready to begin. A live LMS would open the course content here.";
-}
-
-function filterCourses(category,button){
- document.querySelectorAll(".filter").forEach(el=>el.classList.remove("active"));
- button.classList.add("active");
- document.querySelectorAll(".catalog-card").forEach(card=>{
-  card.style.display=(category==="all"||card.dataset.category===category)?"block":"none";
+ document.querySelectorAll('.nav-item, .mobile-nav button').forEach(btn => {
+  const match = btn.dataset.view === viewId;
+  btn.classList.toggle('active', match);
+  if (match) btn.setAttribute('aria-current', 'page');
+  else btn.removeAttribute('aria-current');
  });
 }
 
-function saveGoals(){
- document.getElementById("goal-feedback").textContent=
-  "Your sample interests have been selected. In a live platform, these could inform course recommendations.";
+document.querySelectorAll('.nav-item, .mobile-nav button').forEach(btn => {
+ btn.addEventListener('click', () => goTo(btn.dataset.view));
+});
+
+function filterCourses(category, btn){
+ document.querySelectorAll('.filter').forEach(f => f.classList.remove('active'));
+ btn.classList.add('active');
+ document.querySelectorAll('.catalog-card').forEach(card => {
+  card.style.display = (category === 'all' || card.dataset.category === category) ? 'block' : 'none';
+ });
 }
 
-/* ADAPTIVE LESSON METHODS */
-const lessonMethods={
- visual:{
-  title:"Three parts of constructive feedback",
-  body:"Constructive feedback focuses on a specific situation, explains the observed behaviour, and describes its impact.",
-  content:'<div class="lesson-visual"><strong>Situation → Behaviour → Impact</strong><span>A simple structure for a clear feedback conversation.</span></div><div class="lesson-steps"><div class="lesson-step"><strong>1. Situation</strong><br>Describe when or where something happened.</div><div class="lesson-step"><strong>2. Behaviour</strong><br>Identify the specific action you observed.</div><div class="lesson-step"><strong>3. Impact</strong><br>Explain the effect of that action.</div></div>',
-  note:"Visual guide selected. The key ideas are organized into a simple visual structure."
- },
- reading:{
-  title:"Understanding constructive feedback",
-  body:"Constructive feedback is specific, respectful, and focused on an observable action rather than a person's character.",
-  content:'<p><strong>Situation:</strong> Begin by describing the context. For example, identify the meeting, deadline, or task.</p><p><strong>Behaviour:</strong> Explain the action you observed. Avoid general statements or assumptions about someone's intentions.</p><p><strong>Impact:</strong> Describe how the action affected the work, team, or outcome. Invite a discussion about next steps.</p>',
-  note:"Written explanation selected. You can review the details at your own pace."
- },
- demonstration:{
-  title:"See an example",
-  body:"Consider how a manager might communicate a concern about a missed deadline.",
-  content:'<div class="lesson-visual" style="text-align:left"><strong>Example conversation</strong><p style="margin:8px 0;color:#53647a">“The report arrived after our agreed deadline. This delayed the team's review. Could we discuss what would help us meet the next deadline?”</p></div><p><strong>Why this works:</strong> The message identifies a specific event, explains the impact, and invites a constructive next step.</p>',
-  note:"Worked example selected. The lesson shows how the communication structure can be applied."
- },
- practice:{
-  title:"Apply the concept",
-  body:"Think about a colleague who regularly misses a handover deadline. Which opening statement would help start a constructive conversation?",
-  content:'<div class="lesson-steps"><div class="lesson-step"><strong>Option A</strong><br>“You never get your work done on time.”</div><div class="lesson-step"><strong>Option B</strong><br>“The last two handovers arrived after the agreed time. Can we talk about what is getting in the way?”</div><div class="lesson-step"><strong>Option C</strong><br>“I will just finish the handover myself next time.”</div></div><p>Compare the options. Consider which statement focuses on observable behaviour and opens a conversation.</p>',
-  note:"Practice activity selected. You can apply the idea to a realistic workplace example."
- }
+function openCourse(key){
+ const c = courses[key];
+ if (!c) return;
+ document.getElementById('detail-tag').textContent = c.tag;
+ document.getElementById('detail-title').textContent = c.title;
+ document.getElementById('detail-desc').textContent = c.desc;
+ document.getElementById('detail-topics').textContent = c.topics;
+
+ const fmt = profileState.formats.length ? profileState.formats.join(' + ') : 'Flexible';
+ document.getElementById('detail-rec').textContent =
+  'Start with a ' + fmt + ' walkthrough structured into ' + profileState.session + ' segments with ' + profileState.support.toLowerCase() + '.';
+ document.getElementById('detail-why').textContent =
+  'Why this appeared: Matched to your saved profile (' + fmt + ' · ' + profileState.session + ').';
+
+ goTo('course-detail-view');
+}
+
+function saveProfile(){
+ const checked = Array.from(document.querySelectorAll('input[name="format"]:checked')).map(el => el.value);
+ profileState.formats = checked.length ? checked : ['Flexible'];
+ profileState.session = document.getElementById('session-length').value;
+ profileState.support = document.getElementById('support-level').value;
+
+ const fmtLabel = profileState.formats.join(' · ');
+ document.getElementById('summary-formats').textContent = fmtLabel;
+ document.getElementById('summary-session').textContent = profileState.session;
+ document.getElementById('summary-support').textContent = profileState.support;
+ document.getElementById('summary-status').textContent = 'Updated in session';
+
+ document.getElementById('dashboard-profile-summary').textContent =
+  'Tailored to ' + fmtLabel + ' formats in ' + profileState.session + ' sessions (' + profileState.support.toLowerCase() + ').';
+ document.getElementById('profile-feedback').textContent =
+  'Preferences saved—course suggestions and adaptive feedback now reflect your choices.';
+}
+
+const lessonModes = {
+ visual: `
+  <h3>Three parts of constructive feedback</h3>
+  <p>Constructive feedback focuses on a specific situation, explains the observed behaviour, and describes its impact.</p>
+  <div class="lesson-visual">
+   <strong>Situation → Behaviour → Impact</strong>
+   <span>A simple structure for a clear feedback conversation.</span>
+  </div>
+  <div class="lesson-steps">
+   <div class="lesson-step"><strong>1. Situation:</strong> Describe when or where something happened.</div>
+   <div class="lesson-step"><strong>2. Behaviour:</strong> Identify the specific action you observed.</div>
+   <div class="lesson-step"><strong>3. Impact:</strong> Explain the effect of that action on the team or task.</div>
+  </div>
+  <p style="margin-top:10px;font-size:10px;color:var(--teal);font-weight:700">Visual guide selected. You can switch formats whenever you want.</p>
+ `,
+ read: `
+  <h3>Written reference: Framing feedback objectively</h3>
+  <p>Effective workplace feedback separates observable facts from personal judgement. When feedback focuses on generalizations ("you're always late"), colleagues naturally become defensive.</p>
+  <div class="lesson-steps">
+   <div class="lesson-step"><strong>Anchor in time and place:</strong> Mention the specific meeting, deliverable, or handoff so both people share the same context.</div>
+   <div class="lesson-step"><strong>Describe the action, not the person:</strong> Focus on what happened rather than assuming intent or attitude.</div>
+   <div class="lesson-step"><strong>Invite collaboration:</strong> End with an open question to problem-solve together.</div>
+  </div>
+  <p style="margin-top:10px;font-size:10px;color:var(--teal);font-weight:700">Reading summary selected. Switch to Example or Practice anytime.</p>
+ `,
+ example: `
+  <h3>Worked example: Comparing two approaches</h3>
+  <p>Notice how shifting from a broad critique to Situation–Behaviour–Impact changes the clarity of the message:</p>
+  <div class="lesson-steps">
+   <div class="lesson-step" style="border-left:3px solid #c77b70"><strong>Less helpful:</strong> "You didn't communicate well during yesterday's client handoff." (Vague and invites defensiveness)</div>
+   <div class="lesson-step" style="border-left:3px solid #398d83"><strong>Constructive (SBI):</strong> "During yesterday's client handoff (Situation), the updated timeline wasn't shared with support (Behaviour), which caused conflicting answers for the client (Impact). How can we flag timeline changes next time?"</div>
+  </div>
+  <p style="margin-top:10px;font-size:10px;color:var(--teal);font-weight:700">Worked example selected. Try the Practice tab next.</p>
+ `,
+ practice: `
+  <h3>Quick practice prompt</h3>
+  <p>Imagine a teammate interrupted you twice during a project review, making it hard to finish explaining your proposal.</p>
+  <div class="lesson-visual" style="text-align:left">
+   <strong>How would you structure your opener?</strong>
+   <span>Draft mentally: "In today's project review [Situation], when I was interrupted mid-proposal [Behaviour], the team missed the budget trade-offs [Impact]."</span>
+  </div>
+  <p style="margin-top:10px;font-size:10px;color:var(--teal);font-weight:700">Hands-on practice selected. Test your understanding in the knowledge check below.</p>
+ `
 };
 
-function changeMethod(method,button){
- const content=lessonMethods[method];
- if(!content)return;
- document.querySelectorAll(".method-btn").forEach(el=>el.classList.remove("active"));
- button.classList.add("active");
-
- document.getElementById("lesson-content").innerHTML=
-  "<h3>"+content.title+"</h3><p>"+content.body+"</p>"+content.content;
- document.getElementById("method-note").textContent=content.note;
+function setLessonMode(mode, btn){
+ document.querySelectorAll('.method-btn').forEach(b => b.classList.remove('active'));
+ btn.classList.add('active');
+ document.getElementById('lesson-body').innerHTML = lessonModes[mode];
 }
 
-/* KNOWLEDGE CHECK AND ADAPTIVE RESPONSE */
-function checkAnswer(){
- const selected=document.querySelector('input[name="quiz"]:checked');
- const feedback=document.getElementById("quiz-feedback");
- const recommendation=document.getElementById("adaptive-recommendation");
+function checkAdaptiveQuiz(){
+ const picked = document.querySelector('input[name="lf-quiz"]:checked');
+ const fb = document.getElementById('quiz-feedback');
+ const sugText = document.getElementById('suggestion-text');
+ const sugWhy = document.getElementById('suggestion-why');
 
- if(!selected){
-  feedback.className="feedback show try";
-  feedback.textContent="Select an answer before submitting.";
-  recommendation.style.display="none";
+ if (!picked){
+  fb.className = 'feedback show try';
+  fb.textContent = 'Select one option above before submitting.';
   return;
  }
 
- const isCorrect=selected.value==="b";
- latestScore=isCorrect?100:0;
- document.getElementById("dashboard-score").textContent=isCorrect?"100%":"Review";
- feedback.className="feedback show "+(isCorrect?"good":"try");
+ const fmt = profileState.formats.length ? profileState.formats.join(' & ') : 'flexible';
 
- if(isCorrect){
-  feedback.textContent="Good choice. This response describes an observable event, explains its impact, and invites a constructive conversation.";
-  document.getElementById("adaptive-title").textContent="Ready for a new challenge?";
-  document.getElementById("adaptive-copy").textContent=
-   "You demonstrated understanding of the feedback structure. You could now try a more challenging scenario or explore another communication topic.";
- }else{
-  feedback.textContent="This response is too general or dismissive. Constructive feedback is more useful when it identifies a specific situation, explains the behaviour or impact, and opens a discussion.";
-  document.getElementById("adaptive-title").textContent="Let's reinforce this concept";
-  document.getElementById("adaptive-copy").textContent=
-   "You may benefit from reviewing the worked example and trying another practice activity. Switch to the Demonstration or Practice method above, then try the question again.";
+ if (picked.value === 'b'){
+  document.getElementById('dashboard-score').textContent = '100%';
+  fb.className = 'feedback show good';
+  fb.textContent = 'Correct—this response names the specific situation, the observed delay, and its impact on the team while inviting collaboration.';
+  sugText.textContent = 'Ready for the next step: Try a branching peer-feedback practice scenario (' + profileState.session + ') to apply SBI under pressure.';
+  sugWhy.textContent = 'Why this appeared: Strong knowledge-check result + your preference for ' + fmt + ' learning.';
+ } else {
+  document.getElementById('dashboard-score').textContent = 'Review';
+  fb.className = 'feedback show try';
+  fb.textContent = picked.value === 'a'
+   ? 'Not quite—"always late" generalizes the issue and can trigger defensiveness. Look for the option that states the specific delay and its impact.'
+   : 'Not quite—skipping the issue leaves the team delay unresolved. Look for the option that calmly explains what happened and why it mattered.';
+  sugText.textContent = 'Recommended reinforcement: Review the Worked Example tab above, then retry a guided feedback prompt.';
+  sugWhy.textContent = 'Why this appeared: Missed knowledge check + ' + profileState.support.toLowerCase() + ' setting.';
  }
- recommendation.style.display="block";
 }
-
 </script>
 </body>
 </html>
