@@ -1,4 +1,3 @@
-
 <!DOCTYPE html>
 <html lang="en">
 <head>
@@ -161,17 +160,57 @@ section{padding:70px 0;border-top:1px solid var(--line)}
 .objective p{margin:2px 0;color:var(--muted);font-size:14px}
 .objective strong{color:var(--ink)}
 .method-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:15px}
+.method-grid.four{grid-template-columns:repeat(2,1fr)}
 .method{
   background:white;border:1px solid var(--line);
   border-radius:11px;padding:21px;
 }
 .method .num{font:800 30px Manrope;color:#9ab6a3}
 .method h3{font:700 16px Manrope;margin:6px 0}
-.method p{font-size:12px;color:var(--muted);margin:0}
+.method p{font-size:13px;color:var(--muted);margin:0}
 .method small{
   display:block;margin-top:12px;
   color:var(--green);font-weight:700;font-size:11px;
 }
+.branch-map{
+  background:white;
+  border:1px solid var(--line);
+  border-radius:14px;
+  padding:24px;
+  margin-bottom:26px;
+}
+.branch-map-head{
+  display:flex;justify-content:space-between;align-items:center;
+  flex-wrap:wrap;gap:10px;margin-bottom:18px;
+}
+.branch-map-head h3{font:700 17px Manrope;margin:0}
+.branch-map-head span{
+  font-size:11px;font-weight:700;color:var(--green);
+  background:var(--green-light);padding:4px 10px;border-radius:20px;
+}
+.branch-cols{
+  display:grid;
+  grid-template-columns:repeat(3,1fr);
+  gap:14px;
+}
+.branch-col{
+  background:#f8faf7;
+  border:1px solid var(--line);
+  border-radius:10px;
+  padding:15px;
+}
+.branch-col small{
+  font-size:10px;font-weight:800;text-transform:uppercase;
+  letter-spacing:.09em;color:var(--green);
+}
+.branch-col h4{font:700 15px Manrope;margin:4px 0 10px}
+.branch-node{
+  font-size:12px;padding:8px 10px;border-radius:7px;
+  margin-top:7px;border:1px solid var(--line);background:white;
+}
+.branch-node.construct{border-left:4px solid #4b8660}
+.branch-node.neutral{border-left:4px solid #c9a84c}
+.branch-node.friction{border-left:4px solid #c77b70}
 .flow{display:grid;gap:12px}
 .flow-row{
   display:grid;grid-template-columns:60px 1fr 1fr;
@@ -213,9 +252,18 @@ section{padding:70px 0;border-top:1px solid var(--line)}
   flex:1;height:6px;background:#e9eee9;border-radius:10px;
 }
 .step-indicator span.active{background:var(--green)}
+.climate-pill{
+  margin-top:14px;
+  padding:9px 11px;
+  border-radius:8px;
+  background:#f4f7f4;
+  font-size:11px;
+  font-weight:700;
+  color:var(--ink);
+}
 .sidebar-note{
   background:var(--yellow);border-radius:8px;
-  padding:12px;font-size:11px;color:#5c594d;margin-top:18px;
+  padding:12px;font-size:11px;color:#5c594d;margin-top:14px;
 }
 .sim-main{
   background:white;border:1px solid var(--line);
@@ -253,6 +301,15 @@ section{padding:70px 0;border-top:1px solid var(--line)}
 }
 .message .bubble.other{background:#f0f2ef}
 .message .bubble.you{background:var(--green-light)}
+.branch-tag{
+  display:inline-block;
+  font-size:10px;
+  font-weight:800;
+  text-transform:uppercase;
+  letter-spacing:.08em;
+  color:var(--green);
+  margin-bottom:4px;
+}
 .prompt{
   padding:18px;background:#f5f7f4;
   border-radius:10px;margin:20px 0;
@@ -296,6 +353,24 @@ section{padding:70px 0;border-top:1px solid var(--line)}
 }
 .reflection-box h3{font:700 15px Manrope;margin:0 0 6px}
 .reflection-box p{font-size:12px;color:#5d586b;margin:0}
+.practice-commit{
+  background:var(--yellow);border-radius:10px;
+  padding:18px;margin-top:18px;
+}
+.practice-commit h3{font:700 15px Manrope;margin:0 0 6px}
+.practice-commit p{font-size:12px;color:#5c594d;margin:0}
+.commit-chips{display:flex;flex-wrap:wrap;gap:8px;margin-top:12px}
+.commit-chip{
+  border:1px solid #c9be96;background:white;color:var(--ink);
+  border-radius:30px;padding:7px 13px;font-size:12px;font-weight:700;cursor:pointer;
+}
+.commit-chip:hover{border-color:var(--green)}
+.commit-chip.selected{background:var(--green);color:white;border-color:var(--green)}
+.commit-confirm{
+  display:none;margin-top:10px;padding:10px 13px;border-radius:8px;
+  background:rgba(255,255,255,.78);color:#285d49;font-size:12px;font-weight:700;
+}
+.commit-confirm.show{display:block}
 .sim-controls{
   display:flex;justify-content:space-between;
   gap:10px;flex-wrap:wrap;border-top:1px solid var(--line);
@@ -334,7 +409,7 @@ footer .wrap{display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap}
 @media(max-width:800px){
  .hero-grid,.case-grid,.sim-layout{grid-template-columns:1fr}
  .sim-sidebar{position:static}
- .method-grid,.eval-grid{grid-template-columns:1fr}
+ .method-grid,.method-grid.four,.eval-grid,.branch-cols{grid-template-columns:1fr}
 }
 @media(max-width:600px){
  .wrap{width:calc(100% - 28px)}
@@ -384,7 +459,7 @@ footer .wrap{display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap}
       </p>
       <div class="meta">
         <span class="pill">10–15 minute concept</span>
-        <span class="pill">Interactive simulation</span>
+        <span class="pill">Dynamic branching</span>
         <span class="pill">Adult learners</span>
       </div>
     </div>
@@ -403,7 +478,7 @@ footer .wrap{display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap}
           I can see why that would be frustrating. Can you tell me
           which updates you missed?
         </div>
-        <div class="chat-caption">How you respond can influence what happens next.</div>
+        <div class="chat-caption">How you respond shapes Jordan's next reaction.</div>
       </div>
     </div>
   </div>
@@ -452,13 +527,13 @@ footer .wrap{display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap}
           A presentation can explain communication techniques, but it cannot
           fully recreate the experience of choosing words in a difficult
           conversation. For this reason, I selected a branching scenario
-          approach that allows learners to make choices and see how different
-          responses may influence the interaction.
+          approach where Jordan's tone and openness respond dynamically to
+          the learner's choices.
         </p>
         <p>
           The simulation follows a fictional workplace disagreement between
           two colleagues. Learners can explore different approaches and
-          consider the possible consequences without real-world pressure.
+          observe how each response shifts trust and collaboration.
         </p>
       </div>
     </div>
@@ -502,7 +577,7 @@ footer .wrap{display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap}
         <h3>Design response</h3>
         <ul>
           <li>Use realistic workplace dialogue.</li>
-          <li>Offer more than one plausible response.</li>
+          <li>Adapt the colleague's reaction based on learner tone.</li>
           <li>Show potential consequences without shaming learners.</li>
           <li>Include reflection and opportunities to retry.</li>
         </ul>
@@ -550,8 +625,8 @@ footer .wrap{display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap}
       <h2>Learn by making choices and reflecting on them.</h2>
       <p>
         The simulation is designed to make communication decisions
-        visible. Learners explore different approaches, receive feedback,
-        and consider how context influences the next step.
+        visible. Learners explore different approaches, see how Jordan's
+        reaction shifts, and consider how context influences the next step.
       </p>
     </div>
 
@@ -561,7 +636,7 @@ footer .wrap{display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap}
         <h3>Branching scenarios</h3>
         <p>
           Learners select from different responses and see how each
-          choice may influence the direction of a conversation.
+          choice changes Jordan's tone and openness in the next turn.
         </p>
         <small>Supports: decision-making practice</small>
       </article>
@@ -590,13 +665,43 @@ footer .wrap{display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap}
 <section>
   <div class="wrap">
     <div class="section-head">
-      <div class="eyebrow">Scenario design</div>
+      <div class="eyebrow">Scenario architecture</div>
       <h2>A conversation that develops through learner choices.</h2>
       <p>
-        The scenario is organized into stages so learners can first
-        understand the issue, then practise listening, communicating
-        a concern, and agreeing on a next step.
+        Each decision point carries forward into Jordan's next reply,
+        illustrating how early defensiveness or active listening shapes
+        the rest of the conversation.
       </p>
+    </div>
+
+    <div class="branch-map">
+      <div class="branch-map-head">
+        <h3>Decision tree overview (3 stages · 9 response paths)</h3>
+        <span>Design artifact</span>
+      </div>
+      <div class="branch-cols">
+        <div class="branch-col">
+          <small>Stage 01 · Opening</small>
+          <h4>Respond to frustration</h4>
+          <div class="branch-node construct"><strong>Listen &amp; invite:</strong> Jordan lowers guard and shares specifics.</div>
+          <div class="branch-node neutral"><strong>Minimize issue:</strong> Jordan pushes back to prove the impact.</div>
+          <div class="branch-node friction"><strong>Get defensive:</strong> Jordan becomes guarded and tense.</div>
+        </div>
+        <div class="branch-col">
+          <small>Stage 02 · Clarifying</small>
+          <h4>Explore the impact</h4>
+          <div class="branch-node construct"><strong>Ask &amp; clarify:</strong> Uncovers workflow gap without blame.</div>
+          <div class="branch-node neutral"><strong>Normalize issue:</strong> Leaves root cause unresolved.</div>
+          <div class="branch-node friction"><strong>Shift blame:</strong> Escalates tension over missed messages.</div>
+        </div>
+        <div class="branch-col">
+          <small>Stage 03 · Next step</small>
+          <h4>Move forward</h4>
+          <div class="branch-node construct"><strong>Co-create norm:</strong> Shared update channel agreed.</div>
+          <div class="branch-node neutral"><strong>Defer action:</strong> High risk of repeat friction.</div>
+          <div class="branch-node friction"><strong>Unilateral rule:</strong> Reduces buy-in; may need lead support.</div>
+        </div>
+      </div>
     </div>
 
     <div class="flow">
@@ -629,7 +734,7 @@ footer .wrap{display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap}
         <div>
           <div class="flow-label">Decision 2</div>
           <h3>Clarify the issue</h3>
-          <p>The colleague explains how missed updates have affected their work.</p>
+          <p>Jordan responds based on your opening tone and explains how missed updates affected their work.</p>
         </div>
         <div>
           <div class="flow-label">Learner action</div>
@@ -641,11 +746,11 @@ footer .wrap{display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap}
         <div>
           <div class="flow-label">Decision 3</div>
           <h3>Agree on a next step</h3>
-          <p>The conversation moves toward addressing the communication issue.</p>
+          <p>The conversation moves toward addressing the communication issue—or recognizes when a lead is needed.</p>
         </div>
         <div>
           <div class="flow-label">Learner action</div>
-          <p>Suggest a practical next step and identify when further support may be needed.</p>
+          <p>Suggest a practical next step and identify when further support may be appropriate.</p>
         </div>
       </div>
       <div class="flow-row">
@@ -653,11 +758,11 @@ footer .wrap{display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap}
         <div>
           <div class="flow-label">Reflection</div>
           <h3>Consider the impact</h3>
-          <p>Review the conversation and consider alternative ways to approach it.</p>
+          <p>Review the conversation path and consider alternative ways to approach it.</p>
         </div>
         <div>
           <div class="flow-label">Learner action</div>
-          <p>Reflect on listening, tone, clarity, and the importance of context.</p>
+          <p>Reflect on listening, tone, clarity, and select one communication habit to apply.</p>
         </div>
       </div>
     </div>
@@ -675,7 +780,7 @@ footer .wrap{display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap}
     </p>
     <div class="sim-meta">
       <div><strong>3</strong><span>Decision points</span></div>
-      <div><strong>3</strong><span>Conversation stages</span></div>
+      <div><strong>3</strong><span>Dynamic conversation stages</span></div>
       <div><strong>10–15</strong><span>Minutes to explore</span></div>
     </div>
   </div>
@@ -686,11 +791,12 @@ footer .wrap{display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap}
 
   <aside class="sim-sidebar">
     <h3>Your conversation</h3>
-    <p>Work through each stage and explore the impact of your choices.</p>
+    <p>Work through each stage and observe how Jordan responds to your choices.</p>
     <div class="step-indicator" id="stepIndicator">
       <span class="active"></span><span></span><span></span>
     </div>
     <p id="stepText">Stage 1 of 3 · Opening the conversation</p>
+    <div class="climate-pill" id="climatePill">Conversation tone: Tense</div>
     <div class="sidebar-note">
       There is not always one perfect response. Consider the context,
       your colleague's perspective, and the impact your words may have.
@@ -725,19 +831,19 @@ footer .wrap{display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap}
 
       <div class="prompt">
         <strong>How would you respond?</strong>
-        <p>Choose a response. Consider how your opening words might influence the conversation.</p>
+        <p>Choose a response. Jordan's next reply will adapt to your approach.</p>
       </div>
 
       <div class="choices" data-stage="0">
-        <button class="choice" data-choice="defensive">
+        <button class="choice" data-choice="defensive" data-tier="caution" data-quote="I have a lot going on too. You can't expect me to update everyone.">
           <span class="choice-number">A</span>
           "I have a lot going on too. You can't expect me to update everyone."
         </button>
-        <button class="choice" data-choice="listen">
+        <button class="choice" data-choice="listen" data-tier="good" data-quote="I can see why that would be frustrating. Can you tell me which updates you missed?">
           <span class="choice-number">B</span>
           "I can see why that would be frustrating. Can you tell me which updates you missed?"
         </button>
-        <button class="choice" data-choice="dismiss">
+        <button class="choice" data-choice="dismiss" data-tier="neutral" data-quote="I don't think it's a big issue. The information was shared eventually.">
           <span class="choice-number">C</span>
           "I don't think it's a big issue. The information was shared eventually."
         </button>
@@ -751,22 +857,13 @@ footer .wrap{display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap}
       <h2>Understand the impact.</h2>
       <div class="person">
         <div class="avatar">J</div>
-        <div><strong>Jordan · Project colleague</strong><span>Explaining the concern</span></div>
+        <div><strong>Jordan · Project colleague</strong><span>Responding to your opening message</span></div>
       </div>
 
-      <div class="conversation">
-        <div class="message">
-          <div class="avatar">J</div>
-          <div class="bubble other">
-            Yesterday, the project requirements changed. I only found out
-            after I had already finished my part. I had to redo the work,
-            and it put me behind.
-          </div>
-        </div>
-      </div>
+      <div class="conversation" id="conv1"></div>
 
       <p>
-        You now have more information about why Jordan is frustrated.
+        You now have more context about why Jordan is frustrated.
         The issue is not only the missed update; it has affected the work
         and created additional pressure.
       </p>
@@ -777,15 +874,15 @@ footer .wrap{display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap}
       </div>
 
       <div class="choices" data-stage="1">
-        <button class="choice" data-choice="blame">
+        <button class="choice" data-choice="blame" data-tier="caution" data-quote="You should have checked the project channel more often.">
           <span class="choice-number">A</span>
           "You should have checked the project channel more often."
         </button>
-        <button class="choice" data-choice="clarify">
+        <button class="choice" data-choice="clarify" data-tier="good" data-quote="That sounds frustrating. How were you expecting to receive updates?">
           <span class="choice-number">B</span>
           "That sounds frustrating. How were you expecting to receive updates?"
         </button>
-        <button class="choice" data-choice="deflect">
+        <button class="choice" data-choice="deflect" data-tier="neutral" data-quote="The requirements change all the time. That's just how projects work.">
           <span class="choice-number">C</span>
           "The requirements change all the time. That's just how projects work."
         </button>
@@ -799,39 +896,31 @@ footer .wrap{display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap}
       <h2>Move toward a practical solution.</h2>
       <div class="person">
         <div class="avatar">J</div>
-        <div><strong>Jordan · Project colleague</strong><span>Ready to discuss what happens next</span></div>
+        <div><strong>Jordan · Project colleague</strong><span>Looking at what happens next</span></div>
       </div>
 
-      <div class="conversation">
-        <div class="message">
-          <div class="avatar">J</div>
-          <div class="bubble other">
-            I think we need a better way to keep each other informed.
-            I don't want this to keep happening.
-          </div>
-        </div>
-      </div>
+      <div class="conversation" id="conv2"></div>
 
       <p>
-        Jordan has expressed a desire to improve communication.
-        You can now help identify a realistic next step.
+        Think about a specific action that both people can agree to—and
+        consider when involving a project lead might help align expectations.
       </p>
 
       <div class="prompt">
         <strong>How would you move the conversation forward?</strong>
-        <p>Think about a specific action that both people can agree to.</p>
+        <p>Choose how you want to close this conversation.</p>
       </div>
 
       <div class="choices" data-stage="2">
-        <button class="choice" data-choice="avoid">
+        <button class="choice" data-choice="avoid" data-tier="neutral" data-quote="Let's leave it for now. We can talk about it if it happens again.">
           <span class="choice-number">A</span>
           "Let's leave it for now. We can talk about it if it happens again."
         </button>
-        <button class="choice" data-choice="collaborate">
+        <button class="choice" data-choice="collaborate" data-tier="good" data-quote="Let's agree on one place for project updates and check in with our lead if priorities shift.">
           <span class="choice-number">B</span>
-          "Let's agree on one place for project updates and make sure we're both included."
+          "Let's agree on one place for project updates and check in with our lead if priorities shift."
         </button>
-        <button class="choice" data-choice="impose">
+        <button class="choice" data-choice="impose" data-tier="caution" data-quote="I'll decide how updates are shared from now on.">
           <span class="choice-number">C</span>
           "I'll decide how updates are shared from now on."
         </button>
@@ -846,7 +935,7 @@ footer .wrap{display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap}
       <p>
         You have completed the conversation simulation. Review the
         communication approaches you explored and consider how your
-        choices influenced the interaction.
+        choices influenced Jordan's responses.
       </p>
 
       <div class="outcome" id="finalOutcome">
@@ -870,12 +959,23 @@ footer .wrap{display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap}
           </p>
         </div>
         <div class="reflection-item">
-          <h3>3. Agreeing on next steps</h3>
+          <h3>3. Agreeing on next steps &amp; support</h3>
           <p>
-            Did you identify an action that could help prevent the
-            same misunderstanding in the future?
+            Did you identify a shared process—and recognize when a team
+            lead or manager should clarify roles or priorities?
           </p>
         </div>
+      </div>
+
+      <div class="practice-commit">
+        <h3>Apply this at work</h3>
+        <p>Select one communication habit you want to practise in your next challenging conversation:</p>
+        <div class="commit-chips" id="commitChips">
+          <button type="button" class="commit-chip" data-habit="Acknowledge the other person's frustration before explaining my side">Acknowledge before explaining</button>
+          <button type="button" class="commit-chip" data-habit="Ask an open clarifying question instead of assuming intent">Ask clarifying questions</button>
+          <button type="button" class="commit-chip" data-habit="Close difficult conversations with one clear, agreed next step">Agree on a concrete next step</button>
+        </div>
+        <div class="commit-confirm" id="commitConfirm" role="status"></div>
       </div>
 
       <div class="reflection-box">
@@ -893,7 +993,7 @@ footer .wrap{display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap}
     </article>
 
     <div class="sim-controls">
-      <button class="btn secondary" id="backStage" type="button">← Previous</button>
+      <button class="btn secondary" id="backStage" type="button" disabled>← Previous</button>
       <button class="btn" id="continueStage" type="button" disabled>Continue →</button>
     </div>
   </main>
@@ -911,7 +1011,7 @@ footer .wrap{display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap}
       </p>
     </div>
 
-    <div class="method-grid">
+    <div class="method-grid four">
       <article class="method">
         <div class="num">01</div>
         <h3>Listen actively</h3>
@@ -922,18 +1022,27 @@ footer .wrap{display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap}
       </article>
       <article class="method">
         <div class="num">02</div>
-        <h3>Focus on specifics</h3>
+        <h3>Separate intent from impact</h3>
         <p>
-          Describe observable situations and their impact instead of
-          making assumptions about someone's intentions.
+          Even when exclusion was unintentional, acknowledging the extra
+          rework or stress helps lower defensiveness on both sides.
         </p>
       </article>
       <article class="method">
         <div class="num">03</div>
-        <h3>Agree on next steps</h3>
+        <h3>Co-create clear expectations</h3>
         <p>
-          Where appropriate, identify a practical action, clarify
-          responsibilities, and agree on how to communicate going forward.
+          Move from general frustration to a specific agreement—such as
+          where updates live and who gets tagged when timelines shift.
+        </p>
+      </article>
+      <article class="method">
+        <div class="num">04</div>
+        <h3>Know when to escalate</h3>
+        <p>
+          If peer-to-peer conversations stall, responsibilities remain unclear,
+          or behaviour crosses respectful boundaries, involve a manager, team
+          lead, or HR through established workplace channels.
         </p>
       </article>
     </div>
@@ -944,83 +1053,45 @@ footer .wrap{display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap}
   <div class="wrap">
     <div class="section-head">
       <div class="eyebrow">Assessment and evaluation</div>
-      <h2>How could learning be evaluated?</h2>
+      <h2>How would I know whether the learning worked?</h2>
       <p>
-        The purpose of this simulation is to encourage thoughtful
-        communication, not to grade employees on whether they choose
-        one supposedly perfect response.
+        Completing a branching scenario is only the starting point.
+        This concept pairs simulation choices with self-reflection and
+        follow-up indicators to evaluate effectiveness.
       </p>
     </div>
 
     <div class="eval-grid">
       <article class="eval-card">
-        <h3>Decision-making</h3>
+        <h3>Decision patterns</h3>
         <p>
-          Review whether learners can identify responses that demonstrate
-          listening, clarification, respectful language, and problem-solving.
+          Review which communication approaches learners choose first
+          and whether retry attempts shift toward more collaborative options.
         </p>
       </article>
       <article class="eval-card">
-        <h3>Reflection and confidence</h3>
+        <h3>Confidence &amp; reflection</h3>
         <p>
-          Ask learners to reflect on their choices and indicate which
-          communication strategies they feel more prepared to use.
+          Gather learner feedback on scenario realism, clarity of feedback,
+          and confidence handling difficult workplace conversations.
         </p>
       </article>
       <article class="eval-card">
         <h3>Workplace application</h3>
         <p>
-          Use follow-up feedback or appropriate manager observations to
-          explore whether learners apply constructive communication
-          behaviours in relevant situations.
+          Use follow-up manager or team check-ins to explore whether
+          employees apply active listening and clearer handoff habits on the job.
         </p>
       </article>
     </div>
 
     <div class="info">
-      <strong>Important evaluation consideration</strong>
+      <strong>Potential evaluation measures</strong>
       <p>
-        Conflict is influenced by context, workplace culture, power dynamics,
-        and individual circumstances. Evaluation should not assume that
-        every disagreement can or should be resolved through one conversation.
-        Some situations require a manager, HR, a formal process, or other
-        appropriate support.
+        Branch path selection, retry frequency, learner reflection responses,
+        and post-training confidence surveys. These are proposed measures for a
+        future implementation, not results from this portfolio prototype.
       </p>
-    </div>
-  </div>
-</section>
-
-<section>
-  <div class="wrap">
-    <div class="section-head">
-      <div class="eyebrow">Design reflection</div>
-      <h2>What this project demonstrates.</h2>
-    </div>
-    <div class="case-grid">
-      <div class="statement">
-        Practising a conversation in a safe environment can help learners
-        consider their responses before facing similar situations at work.
-      </div>
-      <div class="prose">
-        <p>
-          This project explores how branching scenarios can be used to
-          practise interpersonal skills that are difficult to learn through
-          information alone.
-        </p>
-        <p>
-          Rather than presenting one perfect answer, the simulation
-          demonstrates how different communication choices can affect
-          the direction of a conversation. Feedback focuses on the
-          potential impact of a response and encourages learners to
-          consider alternative approaches.
-        </p>
-        <p>
-          A future version could include additional scenarios involving
-          customer concerns, competing priorities, and conversations
-          with different levels of authority. It would also benefit from
-          subject-matter expert review and learner testing.
-        </p>
-      </div>
     </div>
   </div>
 </section>
@@ -1034,184 +1105,230 @@ footer .wrap{display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap}
 </footer>
 
 <script>
-const screens=[...document.querySelectorAll(".sim-screen")];
-const indicator=[...document.querySelectorAll("#stepIndicator span")];
-const backButton=document.getElementById("backStage");
-const continueButton=document.getElementById("continueStage");
-const stepText=document.getElementById("stepText");
+(function(){
+  const screens = [
+    document.getElementById('stage0'),
+    document.getElementById('stage1'),
+    document.getElementById('stage2'),
+    document.getElementById('stage3')
+  ];
+  const stepBars = Array.from(document.querySelectorAll('#stepIndicator span'));
+  const stepText = document.getElementById('stepText');
+  const climatePill = document.getElementById('climatePill');
+  const backBtn = document.getElementById('backStage');
+  const continueBtn = document.getElementById('continueStage');
+  const restartBtn = document.getElementById('restartSimulation');
+  const outcomeText = document.getElementById('outcomeText');
 
-let stage=0;
-let selectedChoices=[null,null,null];
-let feedbackSeen=[false,false,false];
+  const stageTitles = [
+    'Stage 1 of 3 · Opening the conversation',
+    'Stage 2 of 3 · Clarifying the issue',
+    'Stage 3 of 3 · Agreeing on a next step',
+    'Simulation complete · Reflection'
+  ];
 
-const responseData={
-  defensive:{
-    tone:"caution",
-    title:"This response may increase defensiveness.",
-    text:"Focusing immediately on your own workload may make Jordan feel that their concern has not been heard. You can explain your responsibilities later, but first try to understand what happened and how it affected the work."
-  },
-  listen:{
-    tone:"good",
-    title:"This response creates space for understanding.",
-    text:"Acknowledging the frustration and asking for specific examples demonstrates active listening. It does not mean accepting blame or agreeing with everything; it helps clarify the issue before deciding what to do next."
-  },
-  dismiss:{
-    tone:"caution",
-    title:"This response may minimize the concern.",
-    text:"Even if the information was eventually shared, the delay may have affected Jordan's work. Dismissing the concern could make it harder to understand the impact and move toward a solution."
-  },
-  blame:{
-    tone:"caution",
-    title:"This response shifts the focus toward blame.",
-    text:"Jordan has explained that the requirements changed after the work was completed. Asking what communication was expected may be more productive than immediately assigning responsibility."
-  },
-  clarify:{
-    tone:"good",
-    title:"This response explores the underlying issue.",
-    text:"Asking how Jordan expected to receive updates helps identify a practical communication gap. It invites a specific answer and keeps the conversation focused on improving the process."
-  },
-  deflect:{
-    tone:"caution",
-    title:"This response may prevent problem-solving.",
-    text:"Project changes may be common, but that does not remove the need for clear communication. Acknowledging the impact can help both colleagues identify what could be improved."
-  },
-  avoid:{
-    tone:"caution",
-    title:"The concern may remain unresolved.",
-    text:"Avoiding the issue can allow the same communication problem to happen again. If both people are willing, agreeing on a practical next step may be more helpful."
-  },
-  collaborate:{
-    tone:"good",
-    title:"This response encourages shared problem-solving.",
-    text:"Agreeing on a shared place for project updates is a specific, practical next step. It creates an opportunity to clarify expectations and reduce the chance of future misunderstandings."
-  },
-  impose:{
-    tone:"neutral",
-    title:"A decision may be needed, but involve the people affected.",
-    text:"Taking control of the process may create clarity in some situations, but making a unilateral decision could overlook Jordan's needs. Consider discussing a workable approach together or involving the appropriate project lead."
-  }
-};
-
-const stageLabels=[
-  "Stage 1 of 3 · Opening the conversation",
-  "Stage 2 of 3 · Clarifying the issue",
-  "Stage 3 of 3 · Agreeing on a next step"
-];
-
-function showStage(index){
-  stage=Math.max(0,Math.min(index,3));
-
-  screens.forEach((screen,i)=>{
-    screen.classList.toggle("active",i===stage);
-  });
-
-  indicator.forEach((item,i)=>{
-    item.classList.toggle("active",i<=stage && stage<3);
-  });
-
-  stepText.textContent=stage===3
-    ?"Simulation complete · Reflection"
-    :stageLabels[stage];
-
-  backButton.disabled=stage===0;
-  backButton.style.opacity=stage===0?".4":"1";
-
-  continueButton.textContent=stage===2?"Finish conversation →":"Continue →";
-  continueButton.disabled=stage===3 || !feedbackSeen[stage];
-}
-
-function showFeedback(stageIndex,choice){
-  const data=responseData[choice];
-  const feedback=document.getElementById("feedback"+stageIndex);
-
-  feedback.className="feedback show "+data.tone;
-  feedback.innerHTML=
-    "<h3>"+data.title+"</h3><p>"+data.text+"</p>";
-
-  feedbackSeen[stageIndex]=true;
-  continueButton.disabled=false;
-}
-
-document.querySelectorAll(".choices").forEach(group=>{
-  const stageIndex=Number(group.dataset.stage);
-  const buttons=[...group.querySelectorAll(".choice")];
-
-  buttons.forEach(button=>{
-    button.addEventListener("click",()=>{
-      if(selectedChoices[stageIndex])return;
-
-      const choice=button.dataset.choice;
-      selectedChoices[stageIndex]=choice;
-
-      buttons.forEach(item=>{
-        item.disabled=true;
-        if(item===button)item.classList.add("selected");
-      });
-
-      showFeedback(stageIndex,choice);
-    });
-  });
-});
-
-continueButton.addEventListener("click",()=>{
-  if(stage<3){
-    showStage(stage+1);
-    document.getElementById("simulation").scrollIntoView({behavior:"smooth"});
-  }
-
-  if(stage===3){
-    const positive=selectedChoices.filter(choice=>
-      ["listen","clarify","collaborate"].includes(choice)
-    ).length;
-
-    let summary="";
-    if(positive===3){
-      summary="Your choices consistently emphasized listening, clarification, and collaboration. These are useful behaviours to practise when addressing workplace communication challenges.";
-    }else if(positive===2){
-      summary="You demonstrated several constructive communication behaviours. Consider how your other choices may have affected the conversation and what alternative response you could try.";
-    }else if(positive===1){
-      summary="You explored a mix of communication approaches. Review the feedback to consider how listening, clarifying, and agreeing on next steps could support a more constructive discussion.";
-    }else{
-      summary="Your choices offer an opportunity to reflect on how a response may affect a difficult conversation. Try the simulation again and explore a different approach.";
+  const feedbackData = {
+    0: {
+      defensive: {
+        tier: 'caution',
+        title: 'Impact: Raises defensiveness',
+        text: 'Workload pressure is real, but leading with defensiveness signals that Jordan’s concern isn’t welcome—making it harder to get to the root issue.'
+      },
+      listen: {
+        tier: 'good',
+        title: 'Impact: Builds openness',
+        text: 'Validating Jordan’s frustration without immediately taking blame lowers tension and invites specific details.'
+      },
+      dismiss: {
+        tier: 'neutral',
+        title: 'Impact: Minimizes the concern',
+        text: 'Downplaying the delay leaves Jordan feeling unheard, so they will likely push harder to explain why it mattered.'
+      }
+    },
+    1: {
+      blame: {
+        tier: 'caution',
+        title: 'Impact: Shifts blame',
+        text: 'Pointing out what Jordan "should" have done turns a workflow breakdown into a personal fault.'
+      },
+      clarify: {
+        tier: 'good',
+        title: 'Impact: Uncovers the workflow gap',
+        text: 'Asking how Jordan expected to receive updates focuses on the process rather than who is at fault.'
+      },
+      deflect: {
+        tier: 'neutral',
+        title: 'Impact: Leaves the problem unsolved',
+        text: 'Treating last-minute surprises as unavoidable misses a chance to prevent rework next time.'
+      }
+    },
+    2: {
+      avoid: {
+        tier: 'neutral',
+        title: 'Impact: Delays resolution',
+        text: 'Putting off an agreement keeps things polite in the moment, but leaves the same communication gap open.'
+      },
+      collaborate: {
+        tier: 'good',
+        title: 'Impact: Creates shared ownership',
+        text: 'Agreeing on one update channel—and knowing when to align with a project lead—turns frustration into a concrete habit.'
+      },
+      impose: {
+        tier: 'caution',
+        title: 'Impact: Reduces buy-in',
+        text: 'Deciding unilaterally solves the rule quickly, but Jordan has no voice in a process that affects both of you.'
+      }
     }
+  };
 
-    document.getElementById("outcomeText").textContent=summary;
-    continueButton.disabled=true;
-    backButton.disabled=false;
-    stepText.textContent="Simulation complete · Reflection";
-    indicator.forEach(item=>item.classList.add("active"));
+  // Dynamic Jordan replies based on prior learner choice
+  const jordanStage1Replies = {
+    listen: 'Thanks for asking. Yesterday, the project requirements changed, and I only found out after I had already finished my part—so I had to redo the work.',
+    dismiss: 'It actually did affect my work. Because the requirement change reached me late, I finished the old version and had to redo it under a tight deadline.',
+    defensive: 'I know we’re both busy, which is why finding out late is so stressful—I already finished my section before realizing the requirements had changed.'
+  };
+
+  const jordanStage2Replies = {
+    clarify: 'I was watching the main summary doc, not side threads. I think we need one clear way to keep each other informed so this doesn’t keep happening.',
+    deflect: 'I understand things shift, but without a shared update habit I’m working blind. We need a better way to keep each other in the loop.',
+    blame: 'I did check the channel—the update was buried in a separate thread. If we don’t agree on how changes get shared, we’ll keep running into this.'
+  };
+
+  const state = {
+    stage: 0,
+    choices: [null, null, null]
+  };
+
+  function updateClimate(){
+    const selected = state.choices.filter(Boolean);
+    if (!selected.length) {
+      climatePill.textContent = 'Conversation tone: Tense';
+      return;
+    }
+    const goodCount = selected.filter(c => c.tier === 'good').length;
+    const cautionCount = selected.filter(c => c.tier === 'caution').length;
+    if (goodCount >= 2 && cautionCount === 0) {
+      climatePill.textContent = 'Conversation tone: Collaborative';
+    } else if (cautionCount >= 2) {
+      climatePill.textContent = 'Conversation tone: Guarded';
+    } else {
+      climatePill.textContent = 'Conversation tone: Cautious';
+    }
   }
-});
 
-backButton.addEventListener("click",()=>{
-  if(stage>0){
-    showStage(stage-1);
-    document.getElementById("simulation").scrollIntoView({behavior:"smooth"});
+  function renderDynamicThreads(){
+    const c0 = state.choices[0];
+    if (c0) {
+      const conv1 = document.getElementById('conv1');
+      conv1.innerHTML =
+        '<div class="message you"><div class="avatar">You</div><div class="bubble you"><span class="branch-tag">Your response</span><br>' + c0.quote + '</div></div>' +
+        '<div class="message"><div class="avatar">J</div><div class="bubble other"><span class="branch-tag">Jordan’s reaction</span><br>' + jordanStage1Replies[c0.key] + '</div></div>';
+    }
+    const c1 = state.choices[1];
+    if (c1) {
+      const conv2 = document.getElementById('conv2');
+      conv2.innerHTML =
+        '<div class="message you"><div class="avatar">You</div><div class="bubble you"><span class="branch-tag">Your response</span><br>' + c1.quote + '</div></div>' +
+        '<div class="message"><div class="avatar">J</div><div class="bubble other"><span class="branch-tag">Jordan’s reaction</span><br>' + jordanStage2Replies[c1.key] + '</div></div>';
+    }
   }
-});
 
-document.getElementById("restartSimulation").addEventListener("click",()=>{
-  selectedChoices=[null,null,null];
-  feedbackSeen=[false,false,false];
+  function renderSummary(){
+    const goodCount = state.choices.filter(c => c && c.tier === 'good').length;
+    if (goodCount === 3) {
+      outcomeText.textContent = 'You consistently listened first, clarified expectations without blame, and co-created a clear communication plan—helping Jordan move from frustration to shared ownership.';
+    } else if (goodCount >= 1) {
+      outcomeText.textContent = 'You explored a mix of collaborative and cautious or defensive responses. Notice how Jordan’s tone shifted whenever you validated their perspective versus when the issue was minimized or deflected.';
+    } else {
+      outcomeText.textContent = 'Your path leaned toward defensive or dismissive responses, which kept Jordan guarded and left the workflow issue unresolved. Try replaying to see how active listening changes Jordan’s replies.';
+    }
+  }
 
-  document.querySelectorAll(".choices").forEach(group=>{
-    group.querySelectorAll(".choice").forEach(button=>{
-      button.disabled=false;
-      button.classList.remove("selected");
+  function showStage(idx){
+    state.stage = idx;
+    screens.forEach((s, i) => s.classList.toggle('active', i === idx));
+    stepBars.forEach((bar, i) => bar.classList.toggle('active', i <= Math.min(idx, 2)));
+    stepText.textContent = stageTitles[idx];
+    backBtn.disabled = idx === 0;
+
+    if (idx < 3) {
+      renderDynamicThreads();
+      continueBtn.style.display = 'inline-block';
+      continueBtn.textContent = idx === 2 ? 'See reflection →' : 'Continue →';
+      continueBtn.disabled = !state.choices[idx];
+    } else {
+      renderSummary();
+      continueBtn.style.display = 'none';
+    }
+  }
+
+  document.querySelectorAll('.choices').forEach(group => {
+    const stageIdx = Number(group.dataset.stage);
+    const buttons = Array.from(group.querySelectorAll('.choice'));
+    const fb = document.getElementById('feedback' + stageIdx);
+
+    buttons.forEach(btn => {
+      btn.addEventListener('click', () => {
+        const key = btn.dataset.choice;
+        const tier = btn.dataset.tier;
+        const quote = btn.dataset.quote;
+        state.choices[stageIdx] = { key, tier, quote };
+
+        buttons.forEach(b => {
+          b.disabled = true;
+          b.classList.toggle('selected', b === btn);
+        });
+
+        const info = feedbackData[stageIdx][key];
+        fb.className = 'feedback show ' + info.tier;
+        fb.innerHTML = '<h3>' + info.title + '</h3><p>' + info.text + '</p>';
+        continueBtn.disabled = false;
+        updateClimate();
+      });
     });
   });
 
-  document.querySelectorAll(".feedback").forEach(feedback=>{
-    feedback.className="feedback";
-    feedback.innerHTML="";
+  backBtn.addEventListener('click', () => {
+    if (state.stage > 0) showStage(state.stage - 1);
+  });
+
+  continueBtn.addEventListener('click', () => {
+    if (state.stage < 3 && state.choices[state.stage]) {
+      showStage(state.stage + 1);
+    }
+  });
+
+  restartBtn.addEventListener('click', () => {
+    state.choices = [null, null, null];
+    document.querySelectorAll('.choices').forEach(group => {
+      group.querySelectorAll('.choice').forEach(b => {
+        b.disabled = false;
+        b.classList.remove('selected');
+      });
+    });
+    [0, 1, 2].forEach(i => {
+      const fb = document.getElementById('feedback' + i);
+      fb.className = 'feedback';
+      fb.innerHTML = '';
+    });
+    updateClimate();
+    showStage(0);
+  });
+
+  // Action commitment chips
+  const chips = Array.from(document.querySelectorAll('.commit-chip'));
+  const confirmBox = document.getElementById('commitConfirm');
+  chips.forEach(chip => {
+    chip.addEventListener('click', () => {
+      chips.forEach(c => c.classList.remove('selected'));
+      chip.classList.add('selected');
+      confirmBox.textContent = 'Your focus habit: ' + chip.dataset.habit + '.';
+      confirmBox.classList.add('show');
+    });
   });
 
   showStage(0);
-  document.getElementById("simulation").scrollIntoView({behavior:"smooth"});
-});
-
-showStage(0);
+})();
 </script>
-
 </body>
 </html>
