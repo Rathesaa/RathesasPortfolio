@@ -1,4 +1,3 @@
-
 <!DOCTYPE html>
 <html lang="en">
 <head>
@@ -31,6 +30,8 @@ html{scroll-behavior:smooth;scroll-padding-top:90px}
 body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.7 "DM Sans",sans-serif}
 a{color:var(--green)}
 a:focus-visible,button:focus-visible{outline:3px solid #bd7292;outline-offset:3px}
+.skip-link{position:absolute;left:-9999px;top:12px;background:var(--green);color:#fff;padding:10px 16px;border-radius:7px;font-weight:700;z-index:100}
+.skip-link:focus{left:20px}
 .wrap{width:min(1100px,calc(100% - 40px));margin:auto}
 nav{min-height:76px;display:flex;align-items:center;justify-content:space-between;gap:20px}
 nav .brand{font:800 16px Manrope,sans-serif;color:var(--ink);text-decoration:none}
@@ -41,7 +42,7 @@ nav a:hover{color:var(--green)}
 .eyebrow{color:var(--green);font-weight:700;letter-spacing:.12em;text-transform:uppercase;font-size:12px}
 .hero h1{font:800 clamp(42px,6vw,68px)/1.05 Manrope,sans-serif;letter-spacing:-.055em;margin:18px 0 22px;max-width:720px}
 .hero h1 em{font-style:normal;color:var(--green)}
-.hero p{font-size:18px;color:var(--muted);max-width:640px}
+.hero p{font-size:18px;color:var(--muted);max-width:600px}
 .actions{display:flex;gap:12px;flex-wrap:wrap;margin-top:30px}
 .btn{display:inline-block;padding:12px 19px;border-radius:7px;background:var(--green);color:white;text-decoration:none;font-weight:700;font-size:14px;border:1px solid var(--green)}
 .btn.secondary{background:transparent;color:var(--green)}
@@ -97,6 +98,9 @@ section{padding:75px 0;border-top:1px solid var(--line)}
 .framework .num{font:800 30px Manrope;color:#9ab6a3}
 .framework h3{font:700 17px Manrope;margin:8px 0}
 .framework p{font-size:13px;color:var(--muted);margin:0}
+.quality-banner{background:white;border:1px solid var(--line);border-left:5px solid var(--green);border-radius:12px;padding:24px 26px;margin-top:24px;display:grid;grid-template-columns:1fr 1fr;gap:28px}
+.quality-banner h3{font:700 17px Manrope;margin:0 0 8px}
+.quality-banner p{font-size:13px;color:var(--muted);margin:0}
 .methods-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:15px}
 .method{padding:21px;background:white;border:1px solid var(--line);border-radius:11px}
 .method h3{font:700 17px Manrope;margin:0 0 8px}
@@ -108,18 +112,27 @@ section{padding:75px 0;border-top:1px solid var(--line)}
 .skills{display:flex;flex-wrap:wrap;gap:9px}
 .skills span{padding:8px 12px;border:1px solid var(--line);border-radius:30px;background:#fafbf8;font-size:12px;font-weight:600}
 .experience-strip{display:grid;grid-template-columns:repeat(3,1fr);gap:15px;margin-top:28px}
-.experience-item{background:white;padding:20px;border:1px solid var(--line);border-radius:11px}
-.experience-item strong{display:block;font:700 15px Manrope;margin-bottom:6px}
+.experience-item{background:white;padding:22px;border:1px solid var(--line);border-radius:11px;display:flex;flex-direction:column;justify-content:space-between}
+.experience-item .role-meta{font-size:11px;text-transform:uppercase;letter-spacing:.08em;color:var(--green);font-weight:700;margin-bottom:6px}
+.experience-item strong{display:block;font:700 16px Manrope;margin-bottom:8px}
 .experience-item p{font-size:13px;color:var(--muted);margin:0}
+.experience-item ul{margin:10px 0 0;padding-left:17px;color:var(--muted);font-size:13px}
+.experience-item li{margin-bottom:5px}
+.credentials-bar{margin-top:18px;background:var(--green2);border-radius:12px;padding:22px 26px;display:grid;grid-template-columns:repeat(2,1fr);gap:24px}
+.credentials-bar small{font-size:11px;text-transform:uppercase;letter-spacing:.09em;color:var(--green);font-weight:700}
+.credentials-bar strong{display:block;font:700 16px Manrope;margin:4px 0}
+.credentials-bar p{font-size:13px;color:#38493f;margin:0}
 .contact{background:var(--green);color:white;border-radius:18px;padding:45px;margin:75px auto}
 .contact h2{font:800 clamp(30px,4vw,44px)/1.15 Manrope;max-width:650px;margin:10px 0}
 .contact p{color:#e1eee5;max-width:600px}
-.contact .btn{background:white;color:var(--green);border-color:white;margin:12px 8px 0 0}
+.contact-actions{display:flex;flex-wrap:wrap;gap:10px;margin-top:18px}
+.contact .btn{background:white;color:var(--green);border-color:white}
+.contact .btn.outline{background:transparent;color:white;border-color:rgba(255,255,255,.55)}
 footer{padding:0 0 35px;color:var(--muted);font-size:13px;display:flex;justify-content:space-between;gap:20px}
 @media(max-width:800px){
  .hero{grid-template-columns:1fr;padding:55px 0}
  .hero-art{min-height:280px}
- .intro-grid{grid-template-columns:1fr;gap:20px}
+ .intro-grid,.quality-banner,.credentials-bar{grid-template-columns:1fr;gap:20px}
  .framework{grid-template-columns:repeat(2,1fr)}
  .methods-grid{grid-template-columns:repeat(2,1fr)}
 }
@@ -140,8 +153,10 @@ footer{padding:0 0 35px;color:var(--muted);font-size:13px;display:flex;justify-c
 </head>
 
 <body>
+<a class="skip-link" href="#main">Skip to main content</a>
+
 <div class="wrap">
-<nav>
+<nav aria-label="Primary navigation">
   <a class="brand" href="#top">RATHESA KODEESWARAN</a>
   <div class="links">
     <a href="#about">About</a>
@@ -158,13 +173,9 @@ footer{padding:0 0 35px;color:var(--muted);font-size:13px;display:flex;justify-c
     <div class="eyebrow">Learning & Development · Instructional Design · Digital Learning</div>
     <h1>I make complex information <em>easier to understand and apply.</em></h1>
     <p>
-      Hi, my name is Rathesa! My career started in chemistry, but during the pandemic,
-      I found myself drawn to UX/UI design. I became interested in how people interact 
-      with information and how frustrating it can be when things aren't clear or easy 
-      to access. As I explored UX/UI, I discovered an even bigger interest in how people learn,
-      understand, and retain information. That curiosity led me to Learning & Development, 
-      where I can bring together my creativity, problem-solving skills, and passion for 
-      making complex information easier for everyone to understand.
+      Hi, I'm Rathesa—a Learning & Development specialist combining technical communication,
+      UX research, and adult learning principles to turn dense procedures into practical
+      training, interactive scenarios, and clear job aids.
     </p>
     <div class="actions">
       <a class="btn" href="#work">Explore my projects</a>
@@ -188,6 +199,7 @@ footer{padding:0 0 35px;color:var(--muted);font-size:13px;display:flex;justify-c
 </header>
 </div>
 
+<main id="main">
 <section id="about">
 <div class="wrap intro-grid">
   <div class="statement">
@@ -202,14 +214,14 @@ footer{padding:0 0 35px;color:var(--muted);font-size:13px;display:flex;justify-c
       someone else to understand.
     </p>
     <p>
-     At Hitachi Rail, I've had the opportunity to work on technical documentation, HMI manuals,
+      At Hitachi Rail, I've had the opportunity to work on technical documentation, HMI manuals,
       project learning materials, and course reviews. I've also worked on the UX/UI side,
       conducting user research and usability testing, creating wireframes and prototypes,
       and mapping out workflows. These experiences have shown me how much thoughtful design 
       and clear communication can improve someone's experience.
     </p>
     <p>
-     I also completed a Certificate in Adult Education to learn more about how people learn 
+      I also completed a Certificate in Adult Education to learn more about how people learn 
       and what makes learning effective. I've been bringing what I've learned into my own 
       learning-design projects and digital prototypes. I'm excited to keep growing in this
       field and creating learning experiences that people can actually connect with and use.
@@ -281,10 +293,11 @@ footer{padding:0 0 35px;color:var(--muted);font-size:13px;display:flex;justify-c
           </p>
         </div>
         <div class="detail">
-          <strong>Assessment</strong>
+          <strong>Assessment &amp; artifacts</strong>
           <p>
-            Scenario questions and knowledge checks assess whether learners
-            can recognize risks and choose safer actions.
+            Scenario questions, knowledge checks, and a quick-reference
+            Pause–Verify–Protect job aid assess whether learners can recognize
+            risks and apply safer actions.
           </p>
         </div>
         <div class="methods">
@@ -452,35 +465,57 @@ footer{padding:0 0 35px;color:var(--muted);font-size:13px;display:flex;justify-c
 <section id="experience">
 <div class="wrap">
   <div class="section-head">
-    <div class="eyebrow">Professional experience</div>
+    <div class="eyebrow">Professional experience &amp; education</div>
     <h2>Experience that supports effective learning.</h2>
     <p>
-      My professional background combines technical communication,
-      user-centred design, documentation, and customer-facing support.
+      My background combines technical communication, user-centred design,
+      course quality reviews, and adult education principles.
     </p>
   </div>
   <div class="experience-strip">
     <article class="experience-item">
-      <strong>Technical documentation</strong>
-      <p>
-        At Hitachi Rail, contribute to HMI manuals, technical resources,
-        project learning materials, and course reviews.
-      </p>
+      <div>
+        <div class="role-meta">Hitachi Rail · Technical Communication &amp; L&amp;D</div>
+        <strong>Technical documentation &amp; learning materials</strong>
+        <ul>
+          <li>Authored and structured HMI user manuals, technical reference guides, and project learning materials for specialized teams.</li>
+          <li>Conducted structured course reviews to improve instructional clarity, task alignment, and learner flow.</li>
+        </ul>
+      </div>
     </article>
     <article class="experience-item">
-      <strong>User-centred design</strong>
-      <p>
-        Apply user research, usability testing, workflows, wireframes,
-        and prototypes to improve clarity and usability.
-      </p>
+      <div>
+        <div class="role-meta">Hitachi Rail · UX/UI Practice</div>
+        <strong>User-centred design &amp; usability testing</strong>
+        <ul>
+          <li>Mapped user workflows and built wireframes and prototypes to simplify complex system interactions.</li>
+          <li>Ran user research and usability testing sessions, translating user friction points into clearer interfaces and guidance.</li>
+        </ul>
+      </div>
     </article>
     <article class="experience-item">
-      <strong>Communication and coordination</strong>
-      <p>
-        Bring customer service, inquiry handling, administrative support,
-        and communication experience from public-facing roles.
-      </p>
+      <div>
+        <div class="role-meta">Public-Facing &amp; Operations Roles</div>
+        <strong>Communication &amp; stakeholder coordination</strong>
+        <ul>
+          <li>Managed inquiries, scheduling, and administrative workflows across diverse audiences.</li>
+          <li>Translated technical or policy details into plain-language guidance tailored to individual needs.</li>
+        </ul>
+      </div>
     </article>
+  </div>
+
+  <div class="credentials-bar">
+    <div>
+      <small>Credential · Adult Learning</small>
+      <strong>Certificate in Adult Education</strong>
+      <p>Applied needs analysis, adult learning theory, measurable learning objectives, and formative/summative assessment design.</p>
+    </div>
+    <div>
+      <small>Foundation · Analytical Thinking</small>
+      <strong>Background in Chemistry</strong>
+      <p>Built rigorous habits in structured problem-solving, breaking down multi-step processes, and communicating technical accuracy.</p>
+    </div>
   </div>
 </div>
 </section>
@@ -563,6 +598,25 @@ footer{padding:0 0 35px;color:var(--muted);font-size:13px;display:flex;justify-c
       <p>Check understanding and usability, then consider whether learners can apply the skill at work.</p>
     </article>
   </div>
+
+  <div class="quality-banner">
+    <div>
+      <h3>Accessibility by design (WCAG &amp; AODA)</h3>
+      <p>
+        I build with plain language, clear visual hierarchy, strong color contrast,
+        keyboard-accessible navigation, and descriptive alt text so learning materials
+        work across devices and assistive technologies.
+      </p>
+    </div>
+    <div>
+      <h3>Usability &amp; learning evaluation</h3>
+      <p>
+        Combining UX testing with instructional evaluation, I check both whether learners
+        can navigate the experience smoothly and whether scenario choices reflect real
+        on-the-job decision-making.
+      </p>
+    </div>
+  </div>
 </div>
 </section>
 
@@ -626,6 +680,7 @@ footer{padding:0 0 35px;color:var(--muted);font-size:13px;display:flex;justify-c
   </div>
 </div>
 </section>
+</main>
 
 <div class="wrap">
   <div class="contact" id="contact">
@@ -636,9 +691,14 @@ footer{padding:0 0 35px;color:var(--muted);font-size:13px;display:flex;justify-c
       instructional design, digital learning, training coordination,
       employee onboarding, and knowledge enablement.
     </p>
-    <a class="btn" href="https://www.linkedin.com/in/rathesa-kodeeswaran/" target="_blank" rel="noopener">
-      Connect on LinkedIn
-    </a>
+    <div class="contact-actions">
+      <a class="btn" href="https://www.linkedin.com/in/rathesa-kodeeswaran/" target="_blank" rel="noopener">
+        Connect on LinkedIn
+      </a>
+      <a class="btn outline" href="mailto:rathesakodeeswaran@gmail.com">
+        Email me
+      </a>
+    </div>
   </div>
 
   <footer>
